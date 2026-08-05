@@ -40,6 +40,7 @@ from config import (
     load_config_from_args,
 )
 from main import load_price_data
+from src.baselines.directional_backtest import backtest_prob_panel
 from src.baselines.LSTMBaseline import LSTMDirectionalModel
 from src.utils.benchmark import build_buy_and_hold_curve
 from src.utils.MetricsCalculator import MetricsCalculator
@@ -74,69 +75,20 @@ def _backtest_lstm(
     bt: Dict,
 ) -> PortfolioSimulator:
     """
-    Backtest the fitted LSTM model over the OOS calendar using a three-way
-    HOLD-band decision rule:
-      prob >= 0.5 + hold_band  -> BUY   (open / keep position)
-      prob <= 0.5 - hold_band  -> SELL  (close position)
-      otherwise                -> no decision emitted; position persists
+    Backtest the fitted LSTM model over the OOS calendar using the shared
+    three-way HOLD-band decision rule (see src/baselines/directional_backtest).
     """
     panel = model.predict_prob_panel(data_by_symbol)
-    panel_oos = panel.reindex(oos_dates)
-    hold_band = model.hold_band
-    symbols = list(data_by_symbol.keys())
-
-    portfolio = PortfolioSimulator(
-        initial_cash=bt["initial_cash"],
-        position_size=bt["position_size"],
-        commission_bps=bt["commission_bps"],
-        slippage_bps=bt["slippage_bps"],
-        stamp_duty_bps=bt["stamp_duty_bps"],
+    simulator_kwargs = {
+        "initial_cash": bt["initial_cash"],
+        "position_size": bt["position_size"],
+        "commission_bps": bt["commission_bps"],
+        "slippage_bps": bt["slippage_bps"],
+        "stamp_duty_bps": bt["stamp_duty_bps"],
+    }
+    return backtest_prob_panel(
+        panel, data_by_symbol, oos_dates, model.hold_band, simulator_kwargs
     )
-
-    for date in oos_dates:
-        if date not in panel_oos.index:
-            prices = {
-                sym: float(data_by_symbol[sym].loc[date]["Close"])
-                for sym in symbols
-                if date in data_by_symbol[sym].index
-            }
-            portfolio.process_day(date, prices, [])
-            continue
-
-        decisions: List[Dict] = []
-        for sym in symbols:
-            if sym not in panel_oos.columns:
-                continue
-            prob = panel_oos.at[date, sym]
-            if pd.isna(prob):
-                continue
-            p = float(prob)
-            if p >= 0.5 + hold_band:
-                decisions.append({
-                    "symbol": sym,
-                    "action": "BUY",
-                    "score": p - 0.5,
-                    "confidence": p,
-                    "contributing_agents": [],
-                })
-            elif p <= 0.5 - hold_band:
-                decisions.append({
-                    "symbol": sym,
-                    "action": "SELL",
-                    "score": p - 0.5,
-                    "confidence": 1.0 - p,
-                    "contributing_agents": [],
-                })
-            # else: no action; open positions remain open automatically
-
-        prices = {
-            sym: float(data_by_symbol[sym].loc[date]["Close"])
-            for sym in symbols
-            if date in data_by_symbol[sym].index
-        }
-        portfolio.process_day(date, prices, decisions)
-
-    return portfolio
 
 
 def main() -> None:
