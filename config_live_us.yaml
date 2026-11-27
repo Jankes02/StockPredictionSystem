@@ -1,0 +1,19 @@
+# Paper-trading bot (Alpaca paper, US). The strategy is the research config
+# plus the overlays adopted after the one-shot test; decision parameters come
+# from selection.json (written by scripts/select_live_params.py) and stay
+# frozen during the forward test.
+live:
+  base_config: config_us.yaml
+  overlays:                         # baseline with the decision mode fixed to aggressive (no candidate adopted)
+    - experiments/us/overlays/mode_aggressive.yaml
+  selection_file: live/selection.json
+  strategy_id: sps
+  data_dir: live/data               # fresh bars; never the research snapshot
+  journal: live/journal.sqlite
+  log_dir: live/logs
+  kill_switch: live/STOP            # create this file to stop all trading
+  max_orders_per_run: 40
+  max_order_notional_pct: 0.25      # of account equity
+  open_after: "19:00"               # America/New_York, decision date
+  close_before: "09:20"             # America/New_York, fill date (Alpaca rejects OPG after 09:28)
+  refresh_events: false             # true when the PEAD agent (C2) is adopted
