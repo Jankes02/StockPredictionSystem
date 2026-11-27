@@ -1,0 +1,25 @@
+# Lives on the site-data branch (copied there by scripts/publish_site_data.ps1).
+# Every push of a new live.json asks the web workflow to rebuild the site.
+# A push made with GITHUB_TOKEN cannot start workflows, but workflow_dispatch can.
+name: site-data
+
+on:
+  push:
+    branches: [site-data]
+
+permissions:
+  actions: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild the site with the new live snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # space-separated refs to rebuild; set the repository variable LIVE_REBUILD_REFS to change it
+          REFS: ${{ vars.LIVE_REBUILD_REFS || 'feat/gui' }}
+        run: |
+          for ref in $REFS; do
+            gh workflow run web.yml --repo "$GITHUB_REPOSITORY" --ref "$ref"
+          done

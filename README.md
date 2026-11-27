@@ -136,6 +136,12 @@ Safety features:
 
 `scripts/install_task_scheduler.ps1` registers a weekday Windows Task Scheduler job (default 09:00 local time; add `-Live` to submit orders).
 
+`scripts/publish_site_data.ps1` publishes the bot's state to the website (add `-Publish` to the scheduler install so that it runs after each session):
+
+1. It writes `live.json` with `export_web_data.py --live`. The file holds derived output only: normalised equity, signals, decisions, rounded weights, and orders without quantities or prices.
+2. It checks the file.
+3. It pushes the file to the `site-data` branch, which rebuilds the site.
+
 The bot and the backtester share signal generation, `DecisionAgent` and the order planner (`src/utils/sizing.py`). `tests/live/test_bot.py::test_bot_replay_parity` checks that a day-by-day bot replay equals the `next_open` backtest trade for trade.
 
 ## Web frontend

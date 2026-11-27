@@ -33,6 +33,8 @@ Pages read JSON from `/data/*.json`. CI generates these files with `scripts/expo
 
 It never shows prices, dollar amounts or the return series of a single instrument. See the "Data" section of the root README.
 
+`live.json` (the Live bot page) comes from the bot's machine. `scripts/publish_site_data.ps1` pushes it to the `site-data` branch. A workflow on that branch then dispatches `web.yml`, which re-checks the file with `export_web_data.py --check` and adds it to preview builds. Until the first snapshot exists, the page shows an empty state.
+
 ## Deploy
 
 `.github/workflows/web.yml` runs the checks above. It then deploys `dist/` with `wrangler pages deploy`: `main` goes to production, and every other branch or pull request gets a preview URL. The deploy job starts once the repository has:
