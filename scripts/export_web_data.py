@@ -20,6 +20,8 @@ Uses only the standard library, so CI needs no scientific Python stack.
 Usage:
     python scripts/export_web_data.py                       # -> web/public/data/
     python scripts/export_web_data.py --include-us --out <dir>
+    python scripts/export_web_data.py --live --out <dir>    # live.json from the bot's journal (bot machine)
+    python scripts/export_web_data.py --check <file.json>   # validate a file before it is published
 """
 import argparse
 import csv
@@ -44,7 +46,13 @@ FORBIDDEN_PART = re.compile(r"price|fill|cash|qty|quantity|volume|vwap|buying_po
                             re.IGNORECASE)
 
 
+# Dates are fine even though their names mention a fill.
+ALLOWED_KEYS = {"fill_date"}
+
+
 def forbidden_key(key: str) -> bool:
+    if key in ALLOWED_KEYS:
+        return False
     return bool(FORBIDDEN_EXACT.match(key) or FORBIDDEN_PART.search(key))
 
 
@@ -336,19 +344,49 @@ def build_documents(include_us: bool) -> Dict[str, Dict[str, Any]]:
 def write_documents(docs: Dict[str, Dict[str, Any]], out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     for stale in out.glob("*.json"):  # e.g. US files left over from a preview export
-        if stale.name not in docs:
+        if stale.name not in docs and not (stale.name == "live.json" and "us_research.json" in docs):
             stale.unlink()
     for name, doc in docs.items():
         (out / name).write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+
+
+def export_live(out: Path, live_config: str) -> Path:
+    """live.json from the bot's journal (needs the local data and the full Python stack)."""
+    import sys
+    sys.path.insert(0, str(REPO_ROOT))
+    from src.live.setup import build_context
+    from src.live.web_export import build_live_document
+
+    doc = build_live_document(build_context(REPO_ROOT / live_config), forward_test_date())
+    doc["schema_version"] = SCHEMA_VERSION
+    assert_derived_only(doc, "live.json")
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / "live.json"
+    path.write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    return path
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=str(REPO_ROOT / "web" / "public" / "data"))
     parser.add_argument("--include-us", action="store_true", help="also export the Alpaca-based US results")
+    parser.add_argument("--live", action="store_true", help="write only live.json from the bot's journal")
+    parser.add_argument("--live-config", default="config_live_us.yaml")
+    parser.add_argument("--check", metavar="JSON", help="only validate an existing file (e.g. a fetched live.json)")
     args = parser.parse_args()
-    docs = build_documents(args.include_us)
     out = Path(args.out)
+
+    if args.check:
+        doc = json.loads(Path(args.check).read_text(encoding="utf-8"))
+        assert_derived_only(doc, Path(args.check).name)
+        print(f"{args.check}: derived output only")
+        return
+    if args.live:
+        path = export_live(out, args.live_config)
+        print(f"{path.name:20s} {path.stat().st_size / 1024:8.1f} KiB")
+        return
+
+    docs = build_documents(args.include_us)
     write_documents(docs, out)
     for name in sorted(docs):
         print(f"{name:20s} {(out / name).stat().st_size / 1024:8.1f} KiB")

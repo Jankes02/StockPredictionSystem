@@ -9,6 +9,7 @@ on:
       - 'scripts/export_web_data.py'
       - 'tests/unit/test_web_export.py'
       - 'tests/unit/test_decision_fixtures.py'
+      - 'tests/unit/test_live_web_export.py'
       - 'scripts/gen_decision_fixtures.py'
       - 'src/agents/DecisionAgent.py'
       - 'results/**'
@@ -50,6 +51,16 @@ jobs:
       - name: Export research data (US results only on preview builds)
         working-directory: .
         run: python scripts/export_web_data.py ${{ env.VITE_ENABLE_US_DATA == 'true' && '--include-us' || '' }}
+      - name: Add the latest live-bot snapshot (preview builds only)
+        if: env.VITE_ENABLE_US_DATA == 'true'
+        working-directory: .
+        run: |
+          if git fetch --depth=1 origin site-data 2>/dev/null; then
+            git show FETCH_HEAD:live.json > web/public/data/live.json
+            python scripts/export_web_data.py --check web/public/data/live.json
+          else
+            echo "No site-data branch yet: the Live bot page shows its empty state."
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 24

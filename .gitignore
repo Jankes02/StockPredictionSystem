@@ -62,3 +62,9 @@ docs/ieee_access/*.fd
 
 # Per-event single-stock returns written by scripts/run_stage_a.py (Alpaca-derived; aggregates are in stage_a.json)
 results/experiments/*_stage_a/*/pead_event_table.csv
+
+# Live-vs-shadow reports hold fill and opening prices (Alpaca data)
+results/live_reports/
+
+# Worktree of the site-data branch used by scripts/publish_site_data.ps1
+.site-data/

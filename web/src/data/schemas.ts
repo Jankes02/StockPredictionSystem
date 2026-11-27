@@ -195,3 +195,57 @@ export const Meta = z.object({
   us_data: z.boolean(),
   files: z.array(z.string()),
 })
+
+export const Live = z.object({
+  ...versioned,
+  generated_utc: z.string(),
+  selection: z.object({
+    mode: z.string().nullable(),
+    min_confidence: n,
+    selected_utc: z.string().nullable(),
+  }),
+  forward_test_not_before: z.string().nullable(),
+  metrics: z.object({
+    sessions: z.number(),
+    live_total_return: n,
+    shadow_total_return: n,
+    live_max_drawdown: n,
+    orders_matching_shadow: z.number(),
+    orders_compared: z.number(),
+  }),
+  curves: z.object({ live: Curve.optional(), shadow: Curve.optional() }),
+  latest: z
+    .object({
+      decision_date: z.string(),
+      fill_date: z.string(),
+      status: z.string(),
+      dry_run: z.boolean(),
+      signals: z.array(
+        z.object({ symbol: z.string(), agent: z.string(), signal: z.number(), confidence: z.number() }),
+      ),
+      decisions: z.array(
+        z.object({ symbol: z.string(), action: z.string(), score: z.number(), filtered: z.boolean() }),
+      ),
+    })
+    .nullable(),
+  holdings: z.array(z.object({ symbol: z.string(), weight: z.number() })),
+  orders: z.array(
+    z.object({
+      decision_date: z.string(),
+      fill_date: z.string(),
+      symbol: z.string(),
+      side: z.string(),
+      status: z.string().nullable(),
+    }),
+  ),
+  runs: z.array(
+    z.object({
+      decision_date: z.string(),
+      fill_date: z.string(),
+      status: z.string(),
+      dry_run: z.boolean(),
+      started_utc: z.string(),
+    }),
+  ),
+})
+export type Live = z.infer<typeof Live>
