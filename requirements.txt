@@ -1,10 +1,18 @@
-# StockPredictionSystem - multi-agent GPW/WIG20 trading system
-# Python 3.x
+# StockPredictionSystem - multi-agent trading system (GPW/WIG20 paper + US/Alpaca extension)
+# Python 3.12 recommended (see requirements-lock.txt for the exact tested versions)
 
 pandas>=2.0.0
 numpy>=1.24.0
 matplotlib>=3.7.0
 PyYAML>=6.0
-scipy>=1.10.0         # Spearman test (scripts/run_confidence_validation.py)
-torch>=2.2.0,<3.0.0   # LSTM deep-learning baseline (scripts/run_ml_baselines.py)
-lightgbm>=4.0.0       # GBM directional baseline (scripts/run_gbm_baseline.py)
+scipy>=1.10.0         # Spearman test, PSR/DSR
+alpaca-py>=0.45.0     # US market data + paper trading (scripts/fetch_alpaca_bars.py, scripts/run_live_bot.py)
+requests>=2.31        # SEC EDGAR submissions API (scripts/fetch_edgar_events.py)
+python-dotenv>=1.0    # loads .env (API keys, SEC_USER_AGENT)
+tzdata>=2024.1        # IANA time zones on Windows (America/New_York)
+pyarrow>=14.0         # optional: cross-check against parquet caches (scripts/audit_us_data.py --reference)
+pytest>=8.0           # test-suite (pytest -m "not slow"; pytest -m slow reproduces the paper)
+
+# Optional, only for the ML baselines of the paper:
+# torch>=2.2.0,<3.0.0   # LSTM baseline (scripts/run_ml_baselines.py)
+# lightgbm>=4.0.0       # GBM baseline (scripts/run_gbm_baseline.py)
