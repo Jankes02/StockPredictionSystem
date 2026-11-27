@@ -43,6 +43,88 @@ Edit **config.yaml** at the project root:
 
 Place one CSV per symbol in `data/daily/`. Each file should have at least a **Date** and **Close** column; symbol filenames are lowercase (e.g. `ale.csv` for ALE). Symbols listed in `config.yaml` but without a file in the data folder are skipped.
 
+## Reproducing the paper
+
+`pytest -m slow` reruns the published pipeline (WIG20 and FTSE 100) into a temporary folder and checks it against `results/` and `results/ftse/`. Engine outputs (walk-forward, ablation, cost sweep, equity curves) must match bit-for-bit. Post-processing statistics must match within `rtol=1e-12`, because NumPy 2.x reorders some reductions. All extensions below are off by default, so they cannot change these numbers.
+
+## US extension and Alpaca paper bot
+
+The same system can run on US large caps and trade an **Alpaca paper** account. The research setup is in `config_us.yaml`:
+
+- **Universe:** DJIA, point-in-time membership since 2016, in `data/universe/djia_membership.csv`. Membership is keyed by company, not ticker.
+- **Benchmark:** DIA, total return. SPY serves as the regime index.
+- **Costs:** 0 bps commission, 5 bps slippage.
+- **Execution:** `next_open`. Decisions are made at the close of day t and filled with market-on-open orders at t+1, exactly what the bot does.
+
+Agent hyperparameters and family weights are the paper's. The walk-forward re-selects only `mode` and `min_confidence`.
+
+Setup (Python 3.12):
+
+```bash
+py install 3.12 && py -3.12 -m venv .venv && .venv\Scripts\pip install -r requirements.txt
+copy .env.example .env        # fill in ALPACA_API_KEY / ALPACA_SECRET_KEY (paper) and SEC_USER_AGENT
+```
+
+### Data (downloaded automatically from the APIs)
+
+```bash
+python scripts/fetch_alpaca_bars.py --config config_us.yaml     # adjusted daily bars + NYSE calendar -> data/daily_us/
+python scripts/audit_us_data.py --config config_us.yaml         # coverage, OHLC sanity, suspicious jumps
+python scripts/fetch_edgar_events.py --config config_us.yaml    # SEC 8-K Item 2.02 earnings releases -> data/events/
+```
+
+Corporate actions that the vendor's adjusted series misses are corrected in `data/universe/adjustments.csv`, and the audit lists them.
+
+### Evaluating candidate modifications
+
+Each candidate is a YAML overlay in `experiments/us/overlays/`. All are pre-registered with fixed parameters:
+
+- **C1:** SPY < SMA200 blocks new buys.
+- **C2:** EAR-based post-earnings-drift agent.
+- **C3a:** 10 % of equity per position.
+- **C3b:** inverse-volatility sizing.
+
+The protocol and its go/no-go rules are fixed in `experiments/us/dev_round1.yaml` *before* any result is computed. It has three stages:
+
+1. **Stage A, signal level (dev window).**
+   ```bash
+   python scripts/run_ab_compare.py experiments/us/dev_round1.yaml --variants baseline
+   python scripts/run_stage_a.py --spec experiments/us/dev_round1.yaml --baseline-returns <run>/returns/baseline.csv
+   ```
+2. **Stage B, system level.** Every variant re-selects its own decision parameters on 4 anchored folds of the dev window:
+   ```bash
+   python scripts/run_ab_compare.py experiments/us/dev_round1.yaml
+   ```
+3. **Stage C, one-shot test.** A config that has been tested once cannot be tested again:
+   ```bash
+   python scripts/run_ab_compare.py experiments/us/test_round.yaml --confirm-one-shot
+   ```
+
+Every run is appended to `results/experiments/registry.jsonl`, which supplies the trial count for the Deflated Sharpe Ratio. Comparisons use a paired stationary block bootstrap with Holm correction.
+
+The outcome of the first evaluation (2026-11-26: three development rounds, the one-shot test and the bot's frozen selection) is summarised in [results/experiments/SUMMARY.md](results/experiments/SUMMARY.md).
+
+### Paper-trading bot
+
+```bash
+python scripts/select_live_params.py --config config_live_us.yaml    # freeze (mode, min_confidence) -> live/selection.json
+python scripts/run_live_bot.py --config config_live_us.yaml --dry-run # plan only
+python scripts/run_live_bot.py --config config_live_us.yaml           # submit market-on-open paper orders
+python scripts/report_live_vs_shadow.py --config config_live_us.yaml  # live record vs shadow backtest
+```
+
+Safety features:
+
+- Paper keys only: key ids start with `PK`, and the client is always `paper=True`.
+- Orders are submitted only between 19:00 ET on the decision date and 09:20 ET on the fill date.
+- Client order ids are deterministic, so a rerun of the same session is a no-op.
+- Order-count and order-size limits apply.
+- Creating `live/STOP` halts trading.
+
+`scripts/install_task_scheduler.ps1` registers a weekday Windows Task Scheduler job (default 09:00 local time; add `-Live` to submit orders).
+
+The bot and the backtester share signal generation, `DecisionAgent` and the order planner (`src/utils/sizing.py`). `tests/live/test_bot.py::test_bot_replay_parity` checks that a day-by-day bot replay equals the `next_open` backtest trade for trade.
+
 ## License
 
 Copyright © 2026 Rafał Jankowski. All rights reserved.
