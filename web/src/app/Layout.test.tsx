@@ -1,15 +1,11 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createMemoryRouter, RouterProvider } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { buildRoutes } from './router'
+import { renderPage } from '../test/renderPage'
 
-function renderAt(path: string, usData: boolean) {
-  const router = createMemoryRouter(buildRoutes(usData), { initialEntries: [path] })
-  render(<RouterProvider router={router} />)
-  return router
-}
+const renderAt = (path: string, usData: boolean) => renderPage(path, usData)
+afterEach(() => vi.unstubAllGlobals())
 
 describe('layout and routing', () => {
   it('hides Alpaca-based pages when US data is disabled', () => {
@@ -33,7 +29,7 @@ describe('layout and routing', () => {
   it('navigates between pages and marks the active link', async () => {
     renderAt('/', false)
     await userEvent.click(screen.getByRole('link', { name: 'How it works' }))
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('How it works')
+    expect(await screen.findByRole('heading', { level: 1, name: 'How it works' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'How it works' })).toHaveAttribute('aria-current', 'page')
   })
 })

@@ -20,3 +20,43 @@
     @apply text-slate-900 dark:text-slate-50;
   }
 }
+
+/* Chart tokens: the dataviz reference palette, validated for each surface
+   (light #ffffff, dark slate-950 #020617). Charts use roles, never raw hex. */
+:root {
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --muted: #a3a3a3;
+  --div-neg: #ec4647;
+  --div-mid: #efefef;
+  --div-pos: #257de0;
+  --good: #006c10;
+  --bad: #c62a2b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #020617;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --grid: #1e293b;
+    --axis: #334155;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --muted: #64748b;
+    --div-neg: #eb6263;
+    --div-mid: #383838;
+    --div-pos: #338ced;
+    --good: #53c556;
+    --bad: #eb6263;
+  }
+}
