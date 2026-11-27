@@ -1,0 +1,85 @@
+group,path,sha256,rows,first_date,last_date,source
+wig20,data/daily/ale.csv,e5678ec9020a67a7b70a8f95da1628989f1b4b0ea3c87d07cdbd2c5a5c769c1c,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/alr.csv,b961cce0a4ff56d5f7043e1623b2cf8a23ec73f9a8794866bd44558c7f494d97,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/bdx.csv,542c0a76536defc8f0052fabc4f7cd41e787e0279f514d720999792543d2d1bb,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/cdr.csv,53b2e822396e771f0d0139797eee0558bb9b77e6e51772c8875f52161e7a5119,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/dnp.csv,871f350a53b4cab37adf1956000481827444af59d368e0ee5a2eb481676d4434,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/kgh.csv,e0e1a2317aceba2b5a175af7270b235b42abd7bff008cb753e6afb552123d4d7,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/kru.csv,537f755e8a84f3a28a88283aef22989a2c15080b447ced7f1d5d726d3e050fef,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/kty.csv,1a91e1386f6170d52d1d0eace671c29822c213359881256b246b8d803cf64fc3,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/lpp.csv,458fea87688e257175e2625c895fabdaf1bb3a249ecf004b2700566ba7fa275e,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/mbk.csv,706003328d34671d891adb922c5537992b17a52ceaa2e78e29b0ca299c947476,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/mdv.csv,86b5ae4aea4d27734dd12494d7b707e14c0bfe3baa786735f864b5ac213371e6,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/opl.csv,e9c5380c0c849f84ade69303971acfddea48d79ea8e4b8d608b7306203cc7725,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/pco.csv,ef9684cd8a0d80b4abaf1db17264c6ceae6e6e1c33d3f2f5a6bea9d3fdc37268,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/peo.csv,20e4c988b9f0d7a8c31ca77d5c4c54d65c7e85827703881ab7cfb8316cb288bc,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/pge.csv,3df7c6a8809b91b23aaca0c6c32e19a466068f38b970aa8f024839d3176057a1,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/pkn.csv,5ce18b88d14ccdeb2029e3e92585a39e6717a1af9c925193307c5715720c764c,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/pko.csv,6fd58ecb42db8b89fe8d155425a6491c61061e5072f5920fd81862a06f5e0bf8,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/pzu.csv,25added30e81e35f767db14bb563bf031809c5270cf73ea1c94369899f4decb7,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/spl.csv,238e86dd834b38a71e4df7688cf5113b02e02d4a838607ce0195c87d71192b2b,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+wig20,data/daily/wig20.csv,e4b03d88e9205cf1fe866e4de2238ba2f243b882cafaa5e23a4cb1ee50cd3bbc,1214,2021-05-26,2026-03-31,"stooq.pl daily, manual download"
+ftse100,data/daily_ftse100/aal.csv,93a398fb6f7e230e8ed1460bd00553b6f07b07404462630e5c35acd14fba061a,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/azn.csv,18ef63882497c0179b4a2924c91b04da398598cc5d56c9b9c4207871f0ec8517,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/ba.csv,e8ba9533ae2372ac6e831bf32146d868499582558bf2cc820310cbf53fbc8fd0,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/barc.csv,2a13fcf8b220f37256d235b8fb6c8740db04e9706d986e3a70abf4be2f9986dc,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/bats.csv,035b1cec8613e50e3e846feef6879bcaa50901f94fc4dbaf97c16db80d21e39f,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/bp.csv,525cb956c1aef9226e800e3f59bb20a9cb902b51fc5d048e301eaafc0ebe10c1,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/dge.csv,bdd11d0032ae85ceb4a058eac4841a29ef11be81a909a2c3fefa5d67e3a6047e,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/ftse100.csv,321f90487af5cfd3f998784ca9535a52de1eac8483f58db79edb056f80467f48,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/glen.csv,b48f3a5f56c703ea2fe8f42765ea5f98b2d850804587f8150b86face3b948b8f,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/gsk.csv,eff378d02f2805086e55656b3b0498e2d650acb96bf90cd75e6298d0f03951ff,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/hsba.csv,cef90c3fa7d16454103594f3d2c9ee544105cb40f20f9ac9b47854e29653d67e,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/lloy.csv,eda233c93a202e4dd061e47c7bd51fc6551fc013ca80fd0d8cc50c40dad09f40,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/lseg.csv,82700ffe90bcdf42169ad532ff73eb6c715b7bfed3f19313f7216148d056f782,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/ng.csv,9fcf7d83c4c543e5583d250ae0bbdcac693211ddf23f8a810b5961692d6285d0,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/pru.csv,de207c69b45b6c19a98a275e9136a96c535967afaea9bdaea25bc0f3dd9f1c20,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/rel.csv,50b59e76c16196a98a558e4d853ac689aa5131308f79fc023e70ea1efe724221,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/rio.csv,2cd978807ae8afc4aba2af390cfee759ef66d3bb937fc0d272674808e04f2922,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/shel.csv,dd22dd3a87078633b06b1d79a24542125378133cbbeec08338425e3cac4c34a3,1052,2022-01-31,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/tsco.csv,7c23e96604e4af964d87c2061a915d86802750c50f1a6338efd44deebc02e134,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/ulvr.csv,2a3aea1f7f2fa544d96c2c6a0520615f3a16e2cfc692864e50b2aaf69f144520,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+ftse100,data/daily_ftse100/vod.csv,69c82198a5757c53b69a2f5fa455f3b6ed2f845e9679ffa44e78265a4eaa0a57,1225,2021-05-26,2026-03-31,"stooq.com daily, manual download"
+us,data/daily_us/aapl.csv,4eed6624213f75c88785a552e7bd7ccaf97b8e16c811f4e9558338030030dfd5,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/amgn.csv,759c9f9585a6251123bbd4d173437ea6d8527ea02b14d0f823115900dc8f0de4,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/amzn.csv,6341cb8081eee6c4b3b4280356b14a3d6519520efea33494870fcbf6b4618a89,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/axp.csv,333763ed5a45e2e7711a307da6f26dd0a46d73cf02fdea541f68c39ea304a59e,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/ba.csv,c25d97be9d74972bacd4ddc82d89f8a9cd1a7b6aa6017127c45d186603136f2c,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/cat.csv,8b08467d4d46ed3689913f2a5e621b6e32ab76fd555185012aacd596d747867e,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/crm.csv,d0afe587be4dc5a3f7e7163968598854547f7be7a6fe55320e75f9f3f181a4f3,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/csco.csv,ca1fc76aee1c6a00178fcad6303cb44a72dc29dec88f9eeb72a920d8fc7448c2,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/cvx.csv,cef4a4f5bfe6a895d7e96eb9ddc5b16e836f495038ebaf36ed73682626b1e07d,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/dd_old.csv,818c1f690d1fd12787018f00aed7ede4db485be379b2964ceca21c8d271fbd1f,420,2016-01-04,2017-08-31,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/dia.csv,da27a53c04de89a7a79a5c5d9742ddd21e212a68896b073019e8bc1f290afecb,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/dis.csv,7a7dd4a59e924021139e339b71a42b7906042a925ad2a92fa3dead673478eedc,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/dow.csv,07f2de4e8818ac1f68d86382d1753366fe599410063000c264283ff092d31a2c,1925,2019-04-02,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/dwdp.csv,a18039bbe990af7d947d8886667d9160064a199b1e8a6f2fc30ff67bcdd765c3,2321,2017-09-01,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/ge.csv,60b33345903456c4dd2427ab3d466a0769f3371a70e23a4a28eb0d6532c401a2,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/googl.csv,71f5580cb43165bb4f9a521037464c9ad5a742fdd032ce3bf22ad1db95540bf6,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/gs.csv,747cde8dd1d9e967a4efcf8b19af1b6174f55f3037fe3a433af597532ce51f84,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/hd.csv,35244842e186ab27ce055ddc467acbc4c31f7f8f255b6f460d9274d3c0dc689e,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/hon.csv,ffc59385a74611205a361a2e1af8f69d61e54414565e5f4a0cde6e9bbbc40af2,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/ibm.csv,ce9cdaa1153f34d4e25c683ba5de39ec25e1f5460ecaa1fe2987e3ec74ec1879,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/intc.csv,aea26974c0a6ad6b19c4c0a214527d334d376cfe84ea59b2afc9ced556603018,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/jnj.csv,ee0142c3c93a7c744fd1c0921f9f37db23fd6230ce9a4acad28e41c5620976d2,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/jpm.csv,8657b99d649fe586dcec34203f6ae5bebea8875f0d89c991a17486f44a673dce,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/ko.csv,e5b1518e1b2caac012c2108e736bd3cbf766f94b994b34608736ee1ad1810b2c,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/mcd.csv,66fed3374cc495eedd4ee3f37688aeccbb4580559f8ffa2d81261c6ed5f80887,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/mmm.csv,781cf21d4bb7d2945a650459266805c4e90adb23fc69c390d7878a1d42be35ba,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/mrk.csv,2dd978ed46d5665be8de53432bff23dd53b8072d2871f136e086c8d2e172d5f5,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/msft.csv,db806c800c86e49a063898f52591c7c9bbd815208edeb1934f98aef6f3d6b487,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/nke.csv,9978e6acc931287928bbbe4e026025944fc5f358d154d9d565a20ca46bfad3e8,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/nvda.csv,1992f31fe53c76083499476216151d00dc3390326850a02627f9e0eaef8bd629,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/pfe.csv,e13ae8e2f5a365722757b61272e636e7ac5ddac9240b9a16748740ef2989044f,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/pg.csv,53c9a87c6d483c2b8f19a9cd1e9020a01ad1a7f9fa3c5b9442535d50674a8126,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/shw.csv,7f69a2f3456d28b5cb2f9cf6a4d3daee5c37b6c152159b511bacc17a77232448,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/spy.csv,8e0e9137bbbed082c1387cc42d3cb680a4249a0376e07401e768a21fce6dc42e,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/trv.csv,483bee061a39846cdec860942f3c1b5b37a044413f457c7ef639a1011889a3fb,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/unh.csv,934260301fac7c56155b8a5b6e58782be46abb6399b114f66a523e95ce4abb1a,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/utx_rtx.csv,f153e63e794b6a704e1e96fcaf99e9e21d707182451d07ef0bfe954310faa259,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/v.csv,85661fc7573d8c5c26ab612e3e53ef35308173642f0d6371ab830828b3f74430,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/vz.csv,08999b3c21baf11b9422e709285c20cd757e490450d0fe92641a8b5991ef0181,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/wba.csv,aa6228f56aa4fecee71b547d90eb2ae78d3aa5e572851f70d404a3424c895732,2427,2016-01-04,2025-08-27,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/wmt.csv,9ba0cf03b0604d00c06caebd9016da6316932686861e438ee8765528ca6b1237,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/daily_us/xom.csv,5e34362fe71d3d60d0ac6b8f0d981c8e19583ef529e1c7870d00bf817c636c8e,2741,2016-01-04,2026-11-25,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py
+us,data/universe/adjustments.csv,719edae6a4dd9ef17d975824a1cd5f5d86f80613d96b01fa3fb3df538d3108b1,5,,,Alpaca SIP daily bars (scripts/fetch_alpaca_bars.py); adjustments via scripts/derive_spinoff_adjustments.py

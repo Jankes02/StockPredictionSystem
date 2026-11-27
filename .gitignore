@@ -41,3 +41,21 @@ live/data/
 live/logs/
 live/journal.sqlite
 live/STOP
+
+# Third-party price data: licensed for personal use, must not be redistributed
+# (Stooq ToS; Alpaca Terms and Conditions). Kept locally and verified against
+# data/MANIFEST.csv with scripts/verify_data_manifest.py; see README "Data".
+data/daily/
+data/daily_ftse100/
+data/5min/
+old_data/
+data/daily_us/*
+!data/daily_us/calendar.csv
+data/universe/adjustments.csv
+results/us_data_audit/**/jumps.csv
+
+# Commercial fonts from the IEEE Access LaTeX template (not redistributable)
+docs/ieee_access/*.pfb
+docs/ieee_access/*.tfm
+docs/ieee_access/*.map
+docs/ieee_access/*.fd

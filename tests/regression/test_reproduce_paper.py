@@ -12,9 +12,11 @@ from typing import Dict, List, Tuple
 import pandas as pd
 import pytest
 
-from tests.helpers import REPO_ROOT, run_script
+from tests.helpers import REPO_ROOT, require_data, run_script
 
 pytestmark = pytest.mark.slow
+
+DATA_GROUP = {"wig20": "wig20", "ftse": "ftse100"}
 
 MARKETS: Dict[str, Tuple[str, Path]] = {
     "wig20": ("config.yaml", REPO_ROOT / "results"),
@@ -65,6 +67,7 @@ NUMERIC_ATOL = 1e-14
 @pytest.fixture(scope="module", params=sorted(MARKETS))
 def pipeline_run(request, tmp_path_factory):
     market = request.param
+    require_data(DATA_GROUP[market])
     config, reference_dir = MARKETS[market]
     out_dir = tmp_path_factory.mktemp(f"reproduce_{market}")
     for script in PIPELINE:
@@ -115,6 +118,7 @@ WALK_FORWARD_FILES = [
 def test_planner_path_reproduces_walk_forward(market, tmp_path):
     """The extended engine path (planner + executor) forced on with legacy
     settings must reproduce the published walk-forward exactly."""
+    require_data(DATA_GROUP[market])
     config, reference_dir = MARKETS[market]
     override = tmp_path / "force_engine.yaml"
     override.write_text("backtest:\n  force_engine: true\n", encoding="utf-8")

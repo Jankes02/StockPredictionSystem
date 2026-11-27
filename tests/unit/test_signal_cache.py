@@ -12,6 +12,7 @@ from src.agents.MACDAgent import MACDAgent
 from src.agents.RSIAgent import RSIAgent
 from src.utils.backtesting import precompute_signals
 from src.utils.signal_cache import SignalCache, agent_key, frame_key
+from tests.helpers import require_data
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -19,6 +20,7 @@ REPO = Path(__file__).resolve().parents[2]
 @pytest.fixture(scope="module")
 def small_panel():
     """Four WIG20 symbols, first 320 sessions (enough for the 200-day MA agent)."""
+    require_data("wig20")
     cfg = load_config(REPO / "config.yaml")
     data = load_price_data(get_data_dir(cfg), ["PKO", "PZU", "KGH", "CDR"])
     return cfg, {s: df.iloc[:320] for s, df in data.items()}

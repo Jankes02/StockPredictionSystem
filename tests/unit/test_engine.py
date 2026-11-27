@@ -13,6 +13,7 @@ from src.utils.backtesting import backtest_portfolio_daily, precompute_signals
 from src.utils.engine import EngineOptions
 from src.utils.sizing import SizingConfig
 from src.utils.universe import MembershipRow, Universe
+from tests.helpers import require_data
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -57,6 +58,7 @@ def _run(data, script, engine, **kw):
 
 @pytest.fixture(scope="module")
 def wig_subset():
+    require_data("wig20")
     cfg = load_config(REPO / "config.yaml")
     data = load_price_data(get_data_dir(cfg), ["PKO", "PZU", "KGH", "CDR", "PKN"])
     data = {s: df.iloc[:420] for s, df in data.items()}
