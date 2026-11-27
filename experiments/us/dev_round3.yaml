@@ -1,0 +1,30 @@
+# Development round 3 (protocol "dev"): pre-registered on 2026-11-26, before any
+# aggressive-only result. Rounds 1-2 selected the mode from {passive, balanced,
+# aggressive}; the owner fixed the mode to aggressive, so every candidate that did
+# not stop at mode-independent evidence is re-evaluated under the new definition.
+# C2 (PEAD) stays STOPPED: its stage-A event study does not depend on the mode.
+experiment: us_dev_round3
+protocol: dev
+base_config: config_us.yaml
+compare_to: baseline
+variants:
+  baseline: [experiments/us/overlays/mode_aggressive.yaml]
+  c1_regime: [experiments/us/overlays/mode_aggressive.yaml, experiments/us/overlays/c1_regime.yaml]
+  c3a_equity: [experiments/us/overlays/mode_aggressive.yaml, experiments/us/overlays/c3a_equity.yaml]
+  c3b_invvol: [experiments/us/overlays/mode_aggressive.yaml, experiments/us/overlays/c3b_invvol.yaml]
+  c4_volnorm: [experiments/us/overlays/mode_aggressive.yaml, experiments/us/overlays/c4_volnorm.yaml]
+  c4_c3a: [experiments/us/overlays/mode_aggressive.yaml, experiments/us/overlays/c4_volnorm.yaml, experiments/us/overlays/c3a_equity.yaml]
+primary_metric: sharpe
+bootstrap:
+  method: stationary
+  blocks: [5, 10, 20]
+  primary_block: 10
+  n_boot: 10000
+  seed: 20260421
+go_rule:                              # identical to rounds 1-2
+  mean_delta_sharpe_gt: 0.0
+  min_folds_improved: 3
+  worst_fold_mdd_worse_max: 0.03
+stage_a:
+  c1_regime:
+    min_sharpe_gap: 0.5               # identical to round 1

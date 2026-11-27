@@ -1,0 +1,10 @@
+# Diagnostic (dev window): the paper's same-close execution vs the deployable next-open execution.
+experiment: us_dev_diag_execution
+protocol: dev
+base_config: config_us.yaml
+compare_to: baseline
+variants:
+  baseline: []
+  close_execution: [experiments/us/overlays/close_execution.yaml]
+primary_metric: sharpe
+bootstrap: { method: stationary, blocks: [5, 10, 20], primary_block: 10, n_boot: 10000, seed: 20260421 }

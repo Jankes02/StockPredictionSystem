@@ -1,0 +1,71 @@
+{
+  "experiment": "us_dev_round1",
+  "protocol": "dev",
+  "created_utc": "20261126T122310Z",
+  "git_sha": "4e143b8978214d34ce59858693bf1c9dfa87a335",
+  "git_dirty": true,
+  "variants": {
+    "baseline": {
+      "config_hash": "d6b6629c7c12a417",
+      "data_hash": "2076084246767559"
+    },
+    "c3a_equity": {
+      "config_hash": "de5e62927f859d55",
+      "data_hash": "2076084246767559"
+    },
+    "c3b_invvol": {
+      "config_hash": "0485a7eb5afca5d0",
+      "data_hash": "2076084246767559"
+    }
+  },
+  "spec": {
+    "experiment": "us_dev_round1",
+    "protocol": "dev",
+    "base_config": "config_us.yaml",
+    "compare_to": "baseline",
+    "variants": {
+      "baseline": [],
+      "c1_regime": [
+        "experiments/us/overlays/c1_regime.yaml"
+      ],
+      "c2_pead": [
+        "experiments/us/overlays/c2_pead.yaml"
+      ],
+      "c3a_equity": [
+        "experiments/us/overlays/c3a_equity.yaml"
+      ],
+      "c3b_invvol": [
+        "experiments/us/overlays/c3b_invvol.yaml"
+      ]
+    },
+    "primary_metric": "sharpe",
+    "bootstrap": {
+      "method": "stationary",
+      "blocks": [
+        5,
+        10,
+        20
+      ],
+      "primary_block": 10,
+      "n_boot": 10000,
+      "seed": 20260421
+    },
+    "go_rule": {
+      "mean_delta_sharpe_gt": 0.0,
+      "min_folds_improved": 3,
+      "worst_fold_mdd_worse_max": 0.03
+    },
+    "stage_a": {
+      "c2_pead": {
+        "car_window": [
+          2,
+          61
+        ],
+        "min_abs_t": 2.0
+      },
+      "c1_regime": {
+        "min_sharpe_gap": 0.5
+      }
+    }
+  }
+}

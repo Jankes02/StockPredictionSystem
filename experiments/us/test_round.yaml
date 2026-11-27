@@ -1,0 +1,21 @@
+# Stage C - one-shot test (protocol "test"), pre-registered on 2026-11-26 after dev rounds 1-3.
+# Window: train up to evaluation.train_end (2024-06-30), test 2024-07-01 .. end of snapshot.
+# No candidate passed stage B. Per the owner's decision the test includes:
+#   baseline                - the system the bot trades (mode fixed to aggressive)
+#   c4_volnorm_exploratory  - C4 (volatility-normalised confidence), EXPLORATORY: it failed the
+#                             stage-B fold rule in rounds 2 and 3, so its test result cannot be
+#                             used to adopt it; adoption would need a separate forward validation.
+experiment: us_test_round
+protocol: test
+base_config: config_us.yaml
+compare_to: baseline
+variants:
+  baseline: [experiments/us/overlays/mode_aggressive.yaml]
+  c4_volnorm_exploratory: [experiments/us/overlays/mode_aggressive.yaml, experiments/us/overlays/c4_volnorm.yaml]
+primary_metric: sharpe
+bootstrap:
+  method: stationary
+  blocks: [5, 10, 20]
+  primary_block: 10
+  n_boot: 10000
+  seed: 20260421

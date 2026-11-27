@@ -1,0 +1,14 @@
+{
+  "experiment": "us_dev_round3",
+  "dev_end": "2024-06-28",
+  "c1_regime": {
+    "days_on": 1073,
+    "days_off": 305,
+    "mean_on": 0.00012141332174384195,
+    "mean_off": 0.0002445103719487947,
+    "sharpe_on": 0.3752969632898257,
+    "sharpe_off": 0.2999332092269273,
+    "sharpe_gap": 0.07536375406289841,
+    "go": false
+  }
+}

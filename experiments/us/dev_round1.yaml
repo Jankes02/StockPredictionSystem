@@ -1,0 +1,31 @@
+# Development round 1 (protocol "dev"): pre-registered on 2026-11-26, before any
+# US result was computed. Uses data up to evaluation.dev_end only.
+experiment: us_dev_round1
+protocol: dev
+base_config: config_us.yaml
+compare_to: baseline
+variants:
+  baseline: []
+  c1_regime: [experiments/us/overlays/c1_regime.yaml]
+  c2_pead: [experiments/us/overlays/c2_pead.yaml]
+  c3a_equity: [experiments/us/overlays/c3a_equity.yaml]
+  c3b_invvol: [experiments/us/overlays/c3b_invvol.yaml]
+primary_metric: sharpe
+bootstrap:
+  method: stationary
+  blocks: [5, 10, 20]
+  primary_block: 10
+  n_boot: 10000
+  seed: 20260421
+# Stage B go/no-go (per candidate, against the baseline, on the 4 dev folds):
+go_rule:
+  mean_delta_sharpe_gt: 0.0          # mean over folds of (Sharpe_candidate - Sharpe_baseline) > 0
+  min_folds_improved: 3              # Sharpe improved in at least 3 of 4 folds
+  worst_fold_mdd_worse_max: 0.03     # no fold with max drawdown deeper by more than 3 pp
+# Stage A (signal level, dev window) is run separately (scripts/run_stage_a.py):
+stage_a:
+  c2_pead:
+    car_window: [2, 61]              # sessions after the reaction day r
+    min_abs_t: 2.0                   # GO if |t| >= 2 in the expected direction (pos-neg spread or negative side)
+  c1_regime:
+    min_sharpe_gap: 0.5              # GO if baseline Sharpe(risk-on days) - Sharpe(risk-off days) >= 0.5

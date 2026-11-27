@@ -1,0 +1,6 @@
+# C1: market-regime filter. While SPY closes below its 200-day SMA, new BUYs are blocked.
+filters:
+  regime:
+    enabled: true
+    index_file: "{daily_dir}/spy.csv"
+    window: 200

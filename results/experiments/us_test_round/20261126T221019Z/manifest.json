@@ -1,0 +1,44 @@
+{
+  "experiment": "us_test_round",
+  "protocol": "test",
+  "created_utc": "20261126T221019Z",
+  "git_sha": "4e143b8978214d34ce59858693bf1c9dfa87a335",
+  "git_dirty": true,
+  "variants": {
+    "baseline": {
+      "config_hash": "938ea1ba664c5d1e",
+      "data_hash": "92863fa5461e91f5"
+    },
+    "c4_volnorm_exploratory": {
+      "config_hash": "fc5a343eae66e47c",
+      "data_hash": "92863fa5461e91f5"
+    }
+  },
+  "spec": {
+    "experiment": "us_test_round",
+    "protocol": "test",
+    "base_config": "config_us.yaml",
+    "compare_to": "baseline",
+    "variants": {
+      "baseline": [
+        "experiments/us/overlays/mode_aggressive.yaml"
+      ],
+      "c4_volnorm_exploratory": [
+        "experiments/us/overlays/mode_aggressive.yaml",
+        "experiments/us/overlays/c4_volnorm.yaml"
+      ]
+    },
+    "primary_metric": "sharpe",
+    "bootstrap": {
+      "method": "stationary",
+      "blocks": [
+        5,
+        10,
+        20
+      ],
+      "primary_block": 10,
+      "n_boot": 10000,
+      "seed": 20260421
+    }
+  }
+}

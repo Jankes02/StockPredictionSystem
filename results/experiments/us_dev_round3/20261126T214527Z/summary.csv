@@ -1,0 +1,2 @@
+variant,config_hash,n_days,sharpe,total_return,max_drawdown,ann_vol,avg_exposure,closed_trades,dsr,dsr_trials
+baseline,938ea1ba664c5d1e,1378,0.3111905112731149,0.17946334602391345,-0.2564459194680542,0.12038309917718691,0.5079149978711192,220,0.6040095315703528,7

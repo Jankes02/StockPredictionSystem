@@ -1,0 +1,35 @@
+{
+  "experiment": "us_dev_round1",
+  "dev_end": "2024-06-28",
+  "c2_pead": {
+    "n_events": 995,
+    "n_pos": 350,
+    "mean_car_pos": -0.001353623858609135,
+    "t_pos": -0.3096198381923603,
+    "n_neg": 338,
+    "mean_car_neg": -0.0045842026710479706,
+    "t_neg": -0.8391066162117579,
+    "n_mid": 307,
+    "mean_car_mid": -0.005278980321275184,
+    "t_mid": -0.805724954913086,
+    "spread_pos_minus_neg": 0.0032305788124388354,
+    "t_spread": 0.4617001416892439,
+    "clusters_pos": 80,
+    "clusters_neg": 84,
+    "go": false,
+    "car_window": [
+      2,
+      61
+    ]
+  },
+  "c1_regime": {
+    "days_on": 1073,
+    "days_off": 305,
+    "mean_on": -5.7945585719487575e-06,
+    "mean_off": 2.611170922307032e-05,
+    "sharpe_on": -0.025677911280091784,
+    "sharpe_off": 0.038726180667319546,
+    "sharpe_gap": -0.06440409194741133,
+    "go": false
+  }
+}

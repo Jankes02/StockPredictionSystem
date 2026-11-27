@@ -1,0 +1,5 @@
+# C3a: static sizing - 10% of equity per new position (capped by cash), buys ranked by score.
+portfolio:
+  sizing:
+    mode: equity_fraction
+    rank_by_score: true

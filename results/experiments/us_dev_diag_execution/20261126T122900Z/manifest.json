@@ -1,0 +1,41 @@
+{
+  "experiment": "us_dev_diag_execution",
+  "protocol": "dev",
+  "created_utc": "20261126T122900Z",
+  "git_sha": "4e143b8978214d34ce59858693bf1c9dfa87a335",
+  "git_dirty": true,
+  "variants": {
+    "baseline": {
+      "config_hash": "d6b6629c7c12a417",
+      "data_hash": "2076084246767559"
+    },
+    "close_execution": {
+      "config_hash": "ff3fc31e8a276ce2",
+      "data_hash": "2076084246767559"
+    }
+  },
+  "spec": {
+    "experiment": "us_dev_diag_execution",
+    "protocol": "dev",
+    "base_config": "config_us.yaml",
+    "compare_to": "baseline",
+    "variants": {
+      "baseline": [],
+      "close_execution": [
+        "experiments/us/overlays/close_execution.yaml"
+      ]
+    },
+    "primary_metric": "sharpe",
+    "bootstrap": {
+      "method": "stationary",
+      "blocks": [
+        5,
+        10,
+        20
+      ],
+      "primary_block": 10,
+      "n_boot": 10000,
+      "seed": 20260421
+    }
+  }
+}

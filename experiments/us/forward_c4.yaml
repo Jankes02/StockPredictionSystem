@@ -1,0 +1,19 @@
+# Pre-registered on 2026-11-26 (after stage C): forward validation of C4 on data the
+# research never saw. Do not run before 2027-05-27 (>= 6 months, ~125 sessions).
+# Both variants are trained on everything up to forward_train_end = 2026-11-25 (the bot's
+# freeze date) and tested once on the sessions after it, with next-open execution.
+# Adoption rule for the bot (switch from baseline to C4 only if both hold):
+#   * delta Sharpe (C4 - baseline) on the forward window > 0
+#   * C4's max drawdown not deeper than the baseline's by more than 3 pp
+experiment: us_forward_c4
+protocol: forward
+base_config: config_us.yaml
+compare_to: baseline
+variants:
+  baseline: [experiments/us/overlays/mode_aggressive.yaml, experiments/us/overlays/forward_window.yaml]
+  c4_volnorm: [experiments/us/overlays/mode_aggressive.yaml, experiments/us/overlays/c4_volnorm.yaml, experiments/us/overlays/forward_window.yaml]
+primary_metric: sharpe
+bootstrap: { method: stationary, blocks: [5, 10, 20], primary_block: 10, n_boot: 10000, seed: 20260421 }
+go_rule:
+  delta_sharpe_gt: 0.0
+  mdd_worse_max: 0.03

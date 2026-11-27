@@ -1,0 +1,60 @@
+data:
+  calendar_file: '{daily_dir}/calendar.csv'
+  extra_symbols:
+  - SPY
+  - DIA
+  strict: true
+  daily_dir: C:\Users\r.jankowski\local_repos\StockPredictionSystem_OG\data\daily_us
+  index_filename: dia.csv
+universe:
+  membership_file: data/universe/djia_membership.csv
+  adjustments_file: data/universe/adjustments.csv
+backtest:
+  initial_cash: 100000
+  data_frequency: daily
+  execution: next_open
+  buy_shortfall: allow
+portfolio:
+  position_size: 0.1
+costs:
+  commission_bps: 0
+  slippage_bps: 5
+evaluation:
+  mode: walk_forward
+  train_end: '2024-06-30'
+  folds: 3
+  dev_end: '2024-06-28'
+  dev_first_test_start: '2019-01-02'
+  dev_folds: 4
+decision:
+  mode: aggressive
+  min_confidence: 0.1
+  max_positions: null
+agents:
+  macd:
+    fast_period: 8
+    slow_period: 17
+    signal_period: 9
+    confidence_scale: 5
+  rsi:
+    period: 14
+  roc:
+    period: 10
+    threshold: 0.02
+  bollinger:
+    window: 20
+    std_mult: 2
+  matrend:
+    fast: 50
+    slow: 200
+signals:
+  cache: true
+  vol_normalization:
+    agents:
+    - ma_trend
+    - roc
+    - bollinger
+    sigma_ref: 0.364
+    lookback: 60
+output:
+  results_dir: results/us/baseline
