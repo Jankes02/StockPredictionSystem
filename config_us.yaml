@@ -1,0 +1,53 @@
+# US research configuration: DJIA point-in-time universe, Alpaca daily bars,
+# next-open execution (mirrors the paper-trading bot's market-on-open orders).
+# Agent hyperparameters and family weights are the paper's, unchanged; the
+# walk-forward re-selects only the decision mode and min_confidence.
+data:
+  daily_dir: "data/daily_us"
+  index_filename: "dia.csv"          # buy-and-hold benchmark: DIA, dividend-adjusted (total return)
+  calendar_file: "{daily_dir}/calendar.csv"
+  extra_symbols: [SPY, DIA]          # SPY: regime filter / PEAD market model; DIA: benchmark
+  strict: true                       # a missing price file is an error (no silent survivorship)
+
+universe:
+  membership_file: "data/universe/djia_membership.csv"
+  adjustments_file: "data/universe/adjustments.csv"   # manual fixes for missed corporate actions
+
+backtest:
+  initial_cash: 100000
+  data_frequency: "daily"
+  execution: "next_open"             # decisions at close t, market-on-open fills at t+1
+  buy_shortfall: "allow"             # an MOO buy sized on the previous close may slightly overdraw
+
+portfolio:
+  position_size: 0.1                 # paper rule: 10% of current cash per new position
+
+costs:
+  commission_bps: 0                  # Alpaca: commission-free
+  slippage_bps: 5                    # one-way; SEC/FINRA sell fees (<0.5 bps) are covered by this
+
+evaluation:
+  mode: "walk_forward"
+  train_end: "2024-06-30"            # one-shot test window starts on the next session
+  folds: 3
+  dev_end: "2024-06-28"              # development window = data up to here only
+  dev_first_test_start: "2019-01-02"
+  dev_folds: 4
+
+decision:
+  mode: "aggressive"
+  min_confidence: 0.1
+  max_positions: null
+
+agents:
+  macd: { fast_period: 8, slow_period: 17, signal_period: 9, confidence_scale: 5 }
+  rsi: { period: 14 }
+  roc: { period: 10, threshold: 0.02 }
+  bollinger: { window: 20, std_mult: 2 }
+  matrend: { fast: 50, slow: 200 }
+
+signals:
+  cache: true
+
+output:
+  results_dir: "results/us/baseline"

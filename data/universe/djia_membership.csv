@@ -1,0 +1,41 @@
+entity,symbol,alpaca_symbol,cik,start,end,bars_start,bars_end,source,notes
+AAPL,AAPL,AAPL,320193,2016-01-04,,,,wiki,
+AXP,AXP,AXP,4962,2016-01-04,,,,wiki,
+BA,BA,BA,12927,2016-01-04,,,,wiki,
+CAT,CAT,CAT,18230,2016-01-04,,,,wiki,
+CSCO,CSCO,CSCO,858877,2016-01-04,,,,wiki,
+CVX,CVX,CVX,93410,2016-01-04,,,,wiki,
+DD_OLD,DD,DD,30554,2016-01-04,2017-08-31,,2017-08-31,wiki,E.I. du Pont de Nemours; merged into DowDuPont 2017-09-01; ticker DD later reused by DuPont de Nemours (verify Alpaca history)
+DIS,DIS,DIS,1001039;1744489,2016-01-04,,,,wiki,new Disney holding CIK after the 2019 Fox deal
+GE,GE,GE,40545,2016-01-04,2018-06-25,,,wiki,replaced by WBA
+GS,GS,GS,886982,2016-01-04,,,,wiki,
+HD,HD,HD,354950,2016-01-04,,,,wiki,
+IBM,IBM,IBM,51143,2016-01-04,,,,wiki,
+INTC,INTC,INTC,50863,2016-01-04,2024-11-07,,,wiki,replaced by NVDA
+JNJ,JNJ,JNJ,200406,2016-01-04,,,,wiki,
+JPM,JPM,JPM,19617,2016-01-04,,,,wiki,
+KO,KO,KO,21344,2016-01-04,,,,wiki,
+MCD,MCD,MCD,63908,2016-01-04,,,,wiki,
+MMM,MMM,MMM,66740,2016-01-04,,,,wiki,
+MRK,MRK,MRK,310158,2016-01-04,,,,wiki,
+MSFT,MSFT,MSFT,789019,2016-01-04,,,,wiki,
+NKE,NKE,NKE,320187,2016-01-04,,,,wiki,
+PFE,PFE,PFE,78003,2016-01-04,2020-08-28,,,wiki,removed 2020-08-31
+PG,PG,PG,80424,2016-01-04,,,,wiki,
+TRV,TRV,TRV,86312,2016-01-04,,,,wiki,
+UNH,UNH,UNH,731766,2016-01-04,,,,wiki,
+UTX_RTX,UTX,RTX,101829,2016-01-04,2020-08-28,,,wiki,United Technologies renamed Raytheon Technologies (RTX) 2020-04-03 after the Raytheon merger (same entity; index change 2020-04-06); removed 2020-08-31
+V,V,V,1403161,2016-01-04,,,,wiki,
+VZ,VZ,VZ,732712,2016-01-04,2026-06-26,,,spdji-2026-06-23,replaced by GOOGL
+WMT,WMT,WMT,104169,2016-01-04,,,,wiki,
+XOM,XOM,XOM,34088,2016-01-04,2020-08-28,,,wiki,removed 2020-08-31
+DWDP,DWDP,DD,1666700,2017-09-01,2019-04-01,2017-09-01,,wiki,DowDuPont (renamed DuPont de Nemours / DD on 2019-06-03); verify Alpaca history for 2017-09..2019-04
+WBA,WBA,WBA,1618921,2018-06-26,2024-02-23,,,wiki,taken private 2025-08 (inactive in Alpaca)
+DOW,DOW,DOW,1751788,2019-04-02,2024-11-07,2019-04-02,,wiki,spun off from DowDuPont 2019-04-01
+AMGN,AMGN,AMGN,318154,2020-08-31,,,,wiki,
+CRM,CRM,CRM,1108524,2020-08-31,,,,wiki,
+HON,HON,HON,773840,2020-08-31,,,,wiki,Honeywell Aerospace spin-off 2026 (parent stays in DJIA); verify ticker and spin-off adjustment
+AMZN,AMZN,AMZN,1018724,2024-02-26,,,,wiki,
+NVDA,NVDA,NVDA,1045810,2024-11-08,,,,wiki,
+SHW,SHW,SHW,89800,2024-11-08,,,,wiki,
+GOOGL,GOOGL,GOOGL,1652044,2026-06-29,,,,spdji-2026-06-23,Alphabet Class A
