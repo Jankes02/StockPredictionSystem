@@ -59,3 +59,6 @@ docs/ieee_access/*.pfb
 docs/ieee_access/*.tfm
 docs/ieee_access/*.map
 docs/ieee_access/*.fd
+
+# Per-event single-stock returns written by scripts/run_stage_a.py (Alpaca-derived; aggregates are in stage_a.json)
+results/experiments/*_stage_a/*/pead_event_table.csv
