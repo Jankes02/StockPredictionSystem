@@ -1,0 +1,21 @@
+{
+  "mode": "aggressive",
+  "min_confidence": 0.25,
+  "train_start": "2016-01-04",
+  "train_end": "2026-11-25",
+  "train_metrics": {
+    "total_return": 1.0442396236139146,
+    "cagr": 0.06785491903255902,
+    "max_drawdown": -0.26471058774006545,
+    "sharpe": 0.6614755133791838,
+    "calmar_ratio": 0.25633624862481763,
+    "num_trades": 511,
+    "win_rate": 0.6790606653620352
+  },
+  "config_hash": "d63b7defd59707d1",
+  "data_hash": "92863fa5461e91f5",
+  "overlays": [
+    "experiments/us/overlays/mode_aggressive.yaml"
+  ],
+  "selected_utc": "2026-11-26T22:12:26+00:00"
+}

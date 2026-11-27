@@ -35,3 +35,9 @@ dmypy.json
 
 # Logs
 *.log
+
+# Paper-trading bot runtime state (journal, fresh data, logs, kill switch)
+live/data/
+live/logs/
+live/journal.sqlite
+live/STOP
