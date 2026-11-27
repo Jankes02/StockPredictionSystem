@@ -1,0 +1,9 @@
+# C2: EAR-based post-earnings-announcement drift agent (family "event", weight 1.0).
+agents:
+  pead:
+    events_path: "data/events/us_earnings.csv"
+    market_path: "{daily_dir}/spy.csv"
+    z_threshold: 1.0
+    vol_lookback: 60
+    min_vol_obs: 40
+    decay_sessions: 60

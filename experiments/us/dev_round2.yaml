@@ -1,0 +1,23 @@
+# Development round 2 (protocol "dev"): pre-registered on 2026-11-26 after round 1
+# (all four candidates stopped) and before any C4 result was computed.
+# Motivation (round-1 diagnostics, results/us_diagnostics/): price-relative agent
+# confidences are ~2x smaller on DJIA than on WIG20 because of lower volatility.
+experiment: us_dev_round2
+protocol: dev
+base_config: config_us.yaml
+compare_to: baseline
+variants:
+  baseline: []
+  c4_volnorm: [experiments/us/overlays/c4_volnorm.yaml]
+  c4_c3a: [experiments/us/overlays/c4_volnorm.yaml, experiments/us/overlays/c3a_equity.yaml]
+primary_metric: sharpe
+bootstrap:
+  method: stationary
+  blocks: [5, 10, 20]
+  primary_block: 10
+  n_boot: 10000
+  seed: 20260421
+go_rule:                              # identical to round 1
+  mean_delta_sharpe_gt: 0.0
+  min_folds_improved: 3
+  worst_fold_mdd_worse_max: 0.03

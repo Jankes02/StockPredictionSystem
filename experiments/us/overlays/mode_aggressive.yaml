@@ -1,0 +1,5 @@
+# System definition from round 3 on (owner's decision, 2026-11-26): the decision mode is fixed
+# to "aggressive" (balanced and passive almost never trade, as already seen in the paper);
+# the walk-forward re-selects only min_confidence.
+evaluation:
+  modes: [aggressive]

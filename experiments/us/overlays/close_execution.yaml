@@ -1,0 +1,3 @@
+# Diagnostic only: the paper's same-close execution (not deployable live).
+backtest:
+  execution: close

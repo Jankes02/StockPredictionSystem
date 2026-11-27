@@ -1,0 +1,10 @@
+# C3b: dynamic sizing - inverse volatility at entry:
+# weight = clip(0.10 * 0.25 / sigma_60d, 2%, 15%) of equity, capped by cash, buys ranked by score.
+portfolio:
+  sizing:
+    mode: inverse_vol
+    rank_by_score: true
+    vol_target: 0.25
+    vol_lookback: 60
+    w_min: 0.02
+    w_max: 0.15

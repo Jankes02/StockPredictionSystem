@@ -1,0 +1,10 @@
+# C4: volatility-normalised confidence for the price-relative agents (market adaptation).
+# confidence' = min(1, confidence * sigma_ref / sigma_60d(stock)); sigma_ref = 0.364 is the
+# median 60-day volatility of the WIG20 stocks over the paper's training window
+# (2021-05-26 .. 2024-06-28), i.e. the market the paper's settings were built on.
+# MACD and RSI confidences are scale-free and stay unchanged.
+signals:
+  vol_normalization:
+    agents: [ma_trend, roc, bollinger]
+    sigma_ref: 0.364
+    lookback: 60

@@ -1,0 +1,3 @@
+# Forward validation window: train up to the bot's freeze date, test on later sessions only.
+evaluation:
+  forward_train_end: "2026-11-25"
