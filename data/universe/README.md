@@ -23,3 +23,9 @@ Changes since 2016: 2017-09-01 DWDP for DD; 2018-06-26 WBA for GE;
 2024-11-08 NVDA/SHW for INTC/DOW; 2026-06-29 GOOGL for VZ.
 Every session must have exactly 30 members (checked by `Universe.validate`).
 Price-history availability per entity is checked by `scripts/audit_us_data.py`.
+
+`spinoffs.csv` lists corporate actions that the vendor's adjusted series
+misses. `scripts/derive_spinoff_adjustments.py` turns them into
+`adjustments.csv`, using raw Alpaca prices. `adjustments.csv` is therefore
+generated locally and not tracked (Alpaca data may not be redistributed); its
+checksum is in `data/MANIFEST.csv`.

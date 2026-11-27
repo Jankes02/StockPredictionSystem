@@ -41,7 +41,19 @@ Edit **config.yaml** at the project root:
 
 ## Data
 
-Place one CSV per symbol in `data/daily/`. Each file should have at least a **Date** and **Close** column; symbol filenames are lowercase (e.g. `ale.csv` for ALE). Symbols listed in `config.yaml` but without a file in the data folder are skipped.
+Price data is **not stored in this repository**. The vendors' terms do not allow redistribution: Stooq forbids it without consent, and Alpaca licenses market data for personal use only. Download the files yourself. `data/MANIFEST.csv` lists every file the published results were computed from, with its SHA-256, row count and date range.
+
+- **WIG20** (`data/daily/`): daily CSVs from [stooq.pl](https://stooq.pl) for ale, alr, bdx, cdr, dnp, kgh, kru, kty, lpp, mbk, mdv, opl, pco, peo, pge, pkn, pko, pzu and spl, plus the `wig20` index. The range is 2021-05-26 .. 2026-03-31.
+- **FTSE 100** (`data/daily_ftse100/`): daily CSVs from [stooq.com](https://stooq.com) for aal, azn, ba, barc, bats, bp, dge, glen, gsk, hsba, lloy, lseg, ng, pru, rel, rio, shel, tsco, ulvr and vod, plus the `ftse100` index. The range is 2021-05-26 .. 2026-03-31, and `glen` starts on 2022-01-31.
+- **US**: downloaded from the Alpaca API, see [Data (downloaded automatically from the APIs)](#data-downloaded-automatically-from-the-apis).
+
+Each file is named after the lowercase symbol (e.g. `ale.csv`). It has the header `Date,Open,High,Low,Close,Volume` and is cut to the range above. Symbols listed in a config but without a file are skipped. Check the local copy with:
+
+```bash
+python scripts/verify_data_manifest.py            # ok / missing / mismatch per group
+```
+
+Tests that need price data are skipped when it is missing, and fail when it differs from the manifest.
 
 ## Reproducing the paper
 
@@ -68,12 +80,13 @@ copy .env.example .env        # fill in ALPACA_API_KEY / ALPACA_SECRET_KEY (pape
 ### Data (downloaded automatically from the APIs)
 
 ```bash
+python scripts/derive_spinoff_adjustments.py --config config_us.yaml  # corrections for missed corporate actions -> data/universe/adjustments.csv
 python scripts/fetch_alpaca_bars.py --config config_us.yaml     # adjusted daily bars + NYSE calendar -> data/daily_us/
 python scripts/audit_us_data.py --config config_us.yaml         # coverage, OHLC sanity, suspicious jumps
 python scripts/fetch_edgar_events.py --config config_us.yaml    # SEC 8-K Item 2.02 earnings releases -> data/events/
 ```
 
-Corporate actions that the vendor's adjusted series misses are corrected in `data/universe/adjustments.csv`, and the audit lists them.
+Corporate actions that the vendor's adjusted series misses (listed in `data/universe/spinoffs.csv`) are corrected through `data/universe/adjustments.csv`, and the audit lists them. That file is derived from raw prices, so it stays local like the bars. The fetch writes the bars up to the current date. The research snapshot in `data/MANIFEST.csv` ends on 2026-11-25. Vendor revisions can change individual bars, so a fresh download may not match the manifest hashes exactly.
 
 ### Evaluating candidate modifications
 
