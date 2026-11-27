@@ -138,6 +138,10 @@ Safety features:
 
 The bot and the backtester share signal generation, `DecisionAgent` and the order planner (`src/utils/sizing.py`). `tests/live/test_bot.py::test_bot_replay_parity` checks that a day-by-day bot replay equals the `next_open` backtest trade for trade.
 
+## Web frontend
+
+`web/` holds the public site: React, TypeScript and Vite, hosted on Cloudflare Pages. It presents the published results, the US evaluation and the paper bot. It shows only derived output, never prices. See [web/README.md](web/README.md) for development, checks and deployment.
+
 ## License
 
 Copyright © 2026 Rafał Jankowski. All rights reserved.
