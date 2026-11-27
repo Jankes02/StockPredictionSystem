@@ -31,7 +31,10 @@ from config import (
     get_data_dir,
     get_index_filename,
     get_results_dir,
+    get_engine_options,
+    get_signal_cache,
     load_config_from_args,
+    load_data,
 )
 from main import load_price_data
 from src.agents.DecisionAgent import DecisionAgent
@@ -64,7 +67,7 @@ def main() -> None:
 
     bt = get_backtest_options(cfg)
     agents = build_agents(cfg)
-    data_by_symbol = load_price_data(get_data_dir(cfg), cfg.get("symbols") or [])
+    data_by_symbol = load_data(cfg)
 
     print(
         f"Cost sweep over OOS window {test_start.date()}..{test_end.date()} "
@@ -72,7 +75,10 @@ def main() -> None:
         f"{len(COMMISSION_GRID_BPS)} x {len(SLIPPAGE_GRID_BPS)} points."
     )
     print("Precomputing signals once on full history ...")
-    signals = precompute_signals(agents, data_by_symbol)
+    engine = get_engine_options(cfg, data_by_symbol)
+    signals = precompute_signals(
+        agents, data_by_symbol, calendar=engine.calendar, cache=get_signal_cache(cfg)
+    )
     print(f"  Cached signals for {len(signals)} trading days.")
 
     rows: List[Dict] = []
@@ -95,6 +101,7 @@ def main() -> None:
                 precomputed_signals=signals,
                 start_date=test_start,
                 end_date=test_end,
+                engine=engine,
             )
             metrics = MetricsCalculator(
                 portfolio.equity_curve, portfolio.trades

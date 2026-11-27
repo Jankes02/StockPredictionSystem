@@ -48,6 +48,11 @@ class PortfolioSimulator:
         self.trades: List[Trade] = []
         self.equity_curve: List[dict] = []
 
+        # Extended-engine bookkeeping (unused by the published process_day path).
+        self.last_prices: Dict[str, float] = {}
+        self.cash_min: float = initial_cash
+        self.dropped_orders: List[tuple] = []
+
     # ---------- MAIN API ----------
 
     def process_day(
@@ -138,6 +143,115 @@ class PortfolioSimulator:
             "quantity": quantity,
             "date": date,
             "pnl": pnl,
+        })
+
+    # ---------- EXTENDED ENGINE: FIXED-QUANTITY EXECUTION ----------
+
+    def execute_orders(
+        self,
+        date: pd.Timestamp,
+        orders: List,
+        fill_prices: Dict[str, float],
+        *,
+        fallback_prices: Optional[Dict[str, float]] = None,
+        buy_shortfall: str = "skip",
+    ) -> None:
+        """
+        Execute planned orders (`src.utils.sizing.PlannedOrder`) with fixed
+        quantities: all sells first, then buys, in plan order.
+
+        `fill_prices` are the reference prices of the fill (close of t for
+        close execution, open of t+1 for next_open); slippage and charges are
+        applied exactly as in `_buy`/`_sell`. Forced exits (reason other than
+        "signal") without a fill price fall back to `fallback_prices` (the
+        last known close). With `buy_shortfall="allow"` a buy may overdraw
+        cash (a market-on-open order sized on the previous close); the lowest
+        cash balance is tracked in `cash_min`.
+        """
+        fallback = fallback_prices or {}
+        for o in orders:
+            if o.side != "SELL":
+                continue
+            price = fill_prices.get(o.symbol)
+            if price is None and o.reason != "signal":
+                price = fallback.get(o.symbol)
+            if price is None or o.symbol not in self.positions:
+                self.dropped_orders.append((date, o, "no_price" if price is None else "not_held"))
+                continue
+            self._sell(o.symbol, price, date)
+
+        for o in orders:
+            if o.side != "BUY":
+                continue
+            price = fill_prices.get(o.symbol)
+            if price is None:
+                self.dropped_orders.append((date, o, "no_price"))
+                continue
+            if o.symbol in self.positions:
+                self.dropped_orders.append((date, o, "already_held"))
+                continue
+            self._buy_quantity(o.symbol, int(o.qty), price, date, allow_shortfall=(buy_shortfall == "allow"))
+
+    def _buy_quantity(
+        self,
+        symbol: str,
+        quantity: int,
+        price: float,
+        date: pd.Timestamp,
+        *,
+        allow_shortfall: bool,
+    ) -> None:
+        if quantity <= 0:
+            return
+        # Same float operations as _buy, with the quantity fixed by the planner.
+        fill_price = price * (1.0 + self.slippage_bps * BPS)
+        buy_charge_rate = (self.commission_bps + self.stamp_duty_bps) * BPS
+        notional = quantity * fill_price
+        entry_charge = notional * buy_charge_rate
+        total_cost = notional + entry_charge
+        if total_cost > self.cash and not allow_shortfall:
+            self.dropped_orders.append((date, symbol, "insufficient_cash"))
+            return
+
+        self.cash -= total_cost
+        self.cash_min = min(self.cash_min, self.cash)
+
+        self.positions[symbol] = {
+            "symbol": symbol,
+            "quantity": quantity,
+            "entry_price": fill_price,
+            "entry_date": date,
+            "entry_commission": entry_charge,
+        }
+
+        self.trades.append({
+            "symbol": symbol,
+            "action": "BUY",
+            "price": fill_price,
+            "quantity": quantity,
+            "date": date,
+            "pnl": None,
+        })
+
+    def mark(self, date: pd.Timestamp, prices: Dict[str, float]) -> None:
+        """
+        Record end-of-day equity. Unlike `_record_equity`, a held symbol
+        without a price today is valued at its last known price.
+        """
+        self.last_prices.update(prices)
+        value = self.cash
+        for pos in self.positions.values():
+            price = prices.get(pos["symbol"])
+            if price is None:
+                price = self.last_prices.get(pos["symbol"])
+            if price is not None:
+                value += pos["quantity"] * price
+
+        self.equity_curve.append({
+            "date": date,
+            "equity": value,
+            "cash": self.cash,
+            "positions": len(self.positions),
         })
 
     # ---------- EQUITY ----------

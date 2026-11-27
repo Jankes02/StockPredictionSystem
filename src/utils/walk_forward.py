@@ -17,6 +17,7 @@ from src.utils.backtesting import (
     backtest_portfolio_daily,
     precompute_signals,
 )
+from src.utils.engine import EngineOptions, trading_calendar
 from src.utils.MetricsCalculator import MetricsCalculator
 from src.utils.PortfolioSimulator import PortfolioSimulator
 
@@ -71,6 +72,10 @@ class WalkForwardEvaluator:
         modes: Sequence[str] = MODES,
         min_confidences: Sequence[float] = DEFAULT_MIN_CONFIDENCES,
         selection_metric: str = SELECTION_METRIC,
+        *,
+        engine: Optional[EngineOptions] = None,
+        signal_cache=None,
+        kind_weights: Optional[Dict[str, float]] = None,
     ):
         self.agents = list(agents)
         self.data_by_symbol = data_by_symbol
@@ -78,12 +83,20 @@ class WalkForwardEvaluator:
         self.modes = list(modes)
         self.min_confidences = list(min_confidences)
         self.selection_metric = selection_metric
+        # `engine` carries execution / calendar / universe / sizing / filters;
+        # None (or all defaults) keeps the published backtest path.
+        self.engine = engine
+        self.kind_weights = dict(kind_weights) if kind_weights else None
+        self._calendar_cache: Optional[pd.DatetimeIndex] = None
 
         # Signals are computed once on the full history and reused for every
         # grid point and every train/test slice. This is leakage-safe because
         # each signal at date t depends only on data up to t.
         self.signals: SignalsBySymbolByDate = precompute_signals(
-            self.agents, self.data_by_symbol
+            self.agents,
+            self.data_by_symbol,
+            calendar=engine.calendar if engine is not None else None,
+            cache=signal_cache,
         )
 
     def evaluate_anchored_split(
@@ -237,7 +250,9 @@ class WalkForwardEvaluator:
     ) -> PortfolioSimulator:
         """Single backtest with the given decision-agent configuration."""
         decision_agent = DecisionAgent(
-            mode=mode, min_confidence=min_confidence, kind_weights=kind_weights
+            mode=mode,
+            min_confidence=min_confidence,
+            kind_weights=kind_weights if kind_weights is not None else self.kind_weights,
         )
         return backtest_portfolio_daily(
             agents=self.agents,
@@ -247,6 +262,7 @@ class WalkForwardEvaluator:
             start_date=start,
             end_date=end,
             agent_filter=agent_filter,
+            engine=self.engine,
             **self.simulator_kwargs,
         )
 
@@ -276,6 +292,10 @@ class WalkForwardEvaluator:
         )
 
     def _common_dates(self) -> pd.DatetimeIndex:
+        if self.engine is not None and self.engine.calendar is not None:
+            if self._calendar_cache is None:
+                self._calendar_cache = trading_calendar(self.data_by_symbol, self.engine.calendar)
+            return self._calendar_cache
         symbols = list(self.data_by_symbol.keys())
         common = self.data_by_symbol[symbols[0]].index
         for sym in symbols[1:]:

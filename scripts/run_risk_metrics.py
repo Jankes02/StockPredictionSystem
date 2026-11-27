@@ -30,7 +30,10 @@ from config import (
     get_evaluation_options,
     get_index_filename,
     get_results_dir,
+    get_engine_options,
+    get_signal_cache,
     load_config_from_args,
+    load_data,
 )
 from main import load_price_data
 from src.utils.benchmark import build_buy_and_hold_curve
@@ -79,7 +82,7 @@ def main() -> None:
     ev = get_evaluation_options(cfg)
     symbols = cfg.get("symbols") or []
     agents = build_agents(cfg)
-    data_by_symbol = load_price_data(get_data_dir(cfg), symbols)
+    data_by_symbol = load_data(cfg)
 
     simulator_kwargs = {
         "initial_cash": bt["initial_cash"],
@@ -93,6 +96,8 @@ def main() -> None:
     evaluator = WalkForwardEvaluator(
         agents=agents,
         data_by_symbol=data_by_symbol,
+        engine=get_engine_options(cfg, data_by_symbol),
+        signal_cache=get_signal_cache(cfg),
         simulator_kwargs=simulator_kwargs,
         modes=MODES,
         min_confidences=DEFAULT_MIN_CONFIDENCES,
