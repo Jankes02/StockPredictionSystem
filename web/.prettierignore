@@ -4,3 +4,4 @@ public/data
 playwright-report
 test-results
 package-lock.json
+src/lib/__fixtures__
