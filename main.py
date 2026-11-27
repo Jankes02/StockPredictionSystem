@@ -4,11 +4,12 @@ from typing import Dict, List, Optional
 import pandas as pd
 
 from config import (
-    load_config,
+    load_config_from_args,
     get_data_dir,
     build_agents,
     build_decision_agent,
     get_backtest_options,
+    get_symbols,
 )
 from src.utils.backtesting import backtest_portfolio_daily
 from src.utils.benchmark import (
@@ -25,10 +26,15 @@ def load_price_data(
     *,
     date_col: str = "Date",
     required_columns: Optional[List[str]] = None,
+    strict: bool = False,
 ) -> Dict[str, pd.DataFrame]:
     """
     Load CSV price data for symbols that have a file in the given folder.
-    Symbols without a file are skipped.
+
+    By default symbols without a (valid) file are skipped, as in the
+    published pipeline. With `strict=True` a missing or malformed file raises
+    instead (silently dropping a symbol would bias a point-in-time universe),
+    rows are sorted by date and duplicate dates are rejected.
     """
     if required_columns is None:
         required_columns = ["Date", "Close"]
@@ -36,23 +42,33 @@ def load_price_data(
     for symbol in symbols:
         path = folder / f"{symbol.lower()}.csv"
         if not path.exists():
+            if strict:
+                raise FileNotFoundError(f"price file missing for {symbol}: {path}")
             continue
         try:
             df = pd.read_csv(path, parse_dates=[date_col])
             if not all(c in df.columns for c in required_columns):
+                if strict:
+                    raise ValueError(f"{path}: missing one of {required_columns}")
                 continue
             df = df.dropna(subset=required_columns)
             df = df.set_index(date_col)
+            if strict:
+                df = df.sort_index()
+                if df.index.has_duplicates:
+                    raise ValueError(f"{path}: duplicate dates")
             loaded[symbol] = df
         except (pd.errors.EmptyDataError, pd.errors.ParserError, ValueError):
+            if strict:
+                raise
             continue
     return loaded
 
 
 if __name__ == "__main__":
-    cfg = load_config()
+    cfg = load_config_from_args()
     data_dir = get_data_dir(cfg)
-    symbols = cfg.get("symbols") or []
+    symbols = get_symbols(cfg)
     agents = build_agents(cfg)
     decision_agent = build_decision_agent(cfg)
     opts = get_backtest_options(cfg)
@@ -67,6 +83,7 @@ if __name__ == "__main__":
         decision_agent=decision_agent,
         commission_bps=opts["commission_bps"],
         slippage_bps=opts["slippage_bps"],
+        stamp_duty_bps=opts["stamp_duty_bps"],
     )
 
     metrics = MetricsCalculator(

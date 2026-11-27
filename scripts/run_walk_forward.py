@@ -21,7 +21,10 @@ from config import (
     get_data_dir,
     get_evaluation_options,
     get_results_dir,
+    get_engine_options,
+    get_signal_cache,
     load_config_from_args,
+    load_data,
 )
 from main import load_price_data
 from src.utils.walk_forward import (
@@ -64,7 +67,7 @@ def main() -> None:
     bt = get_backtest_options(cfg)
     ev = get_evaluation_options(cfg)
 
-    data_by_symbol = load_price_data(data_dir, symbols)
+    data_by_symbol = load_data(cfg)
     if not data_by_symbol:
         raise RuntimeError(f"No price data loaded from {data_dir}")
 
@@ -79,8 +82,10 @@ def main() -> None:
     evaluator = WalkForwardEvaluator(
         agents=agents,
         data_by_symbol=data_by_symbol,
+        engine=get_engine_options(cfg, data_by_symbol),
+        signal_cache=get_signal_cache(cfg),
         simulator_kwargs=simulator_kwargs,
-        modes=MODES,
+        modes=ev["modes"],
         min_confidences=DEFAULT_MIN_CONFIDENCES,
     )
 

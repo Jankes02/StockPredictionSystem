@@ -89,13 +89,18 @@ class DecisionAgent:
         if self.max_positions is None:
             return decisions
 
-        decisions = sorted(
-            decisions,
+        # Exits are never dropped: keep every SELL and the strongest
+        # `max_positions` BUYs. (The published version truncated the mixed
+        # BUY+SELL list by |score|, which could discard exits; no published
+        # result used this option.) A cap on *holdings* lives in
+        # SizingConfig.max_positions, which also counts open positions.
+        sells = [d for d in decisions if d["action"] == "SELL"]
+        buys = sorted(
+            (d for d in decisions if d["action"] == "BUY"),
             key=lambda d: abs(d["score"]),
             reverse=True,
         )
-
-        return decisions[: self.max_positions]
+        return sells + buys[: self.max_positions]
 
 
     def _group_by_symbol(self, signals: List[dict]) -> Dict[str, List[dict]]:
@@ -113,7 +118,7 @@ class DecisionAgent:
             return 0
 
         total = sum(
-            s["signal"] * s["confidence"] * self.kind_weights["trend"]
+            s["signal"] * s["confidence"] * self.kind_weights.get("trend", 1.0)
             for s in trend_signals
         )
         return 1 if total > 0 else -1
