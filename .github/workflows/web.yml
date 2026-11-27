@@ -3,9 +3,16 @@ name: web
 on:
   push:
     branches: [main, feat/gui]
-    paths: ['web/**', '.github/workflows/web.yml']
+    paths: &paths
+      - 'web/**'
+      - '.github/workflows/web.yml'
+      - 'scripts/export_web_data.py'
+      - 'tests/unit/test_web_export.py'
+      - 'results/**'
+      - 'live/selection.json'
+      - 'experiments/us/forward_c4.yaml'
   pull_request:
-    paths: ['web/**', '.github/workflows/web.yml']
+    paths: *paths
   workflow_dispatch:
 
 concurrency:
@@ -29,6 +36,17 @@ jobs:
       VITE_ENABLE_US_DATA: ${{ github.ref != 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the export holds derived output only
+        working-directory: .
+        run: |
+          pip install pytest
+          python -m pytest -q tests/unit/test_web_export.py
+      - name: Export research data (US results only on preview builds)
+        working-directory: .
+        run: python scripts/export_web_data.py ${{ env.VITE_ENABLE_US_DATA == 'true' && '--include-us' || '' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
