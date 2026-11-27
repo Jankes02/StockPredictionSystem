@@ -8,6 +8,9 @@ on:
       - '.github/workflows/web.yml'
       - 'scripts/export_web_data.py'
       - 'tests/unit/test_web_export.py'
+      - 'tests/unit/test_decision_fixtures.py'
+      - 'scripts/gen_decision_fixtures.py'
+      - 'src/agents/DecisionAgent.py'
       - 'results/**'
       - 'live/selection.json'
       - 'experiments/us/forward_c4.yaml'
@@ -39,11 +42,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check the export holds derived output only
+      - name: Check the export (derived output only) and the DecisionAgent fixtures
         working-directory: .
         run: |
           pip install pytest
-          python -m pytest -q tests/unit/test_web_export.py
+          python -m pytest -q tests/unit/test_web_export.py tests/unit/test_decision_fixtures.py
       - name: Export research data (US results only on preview builds)
         working-directory: .
         run: python scripts/export_web_data.py ${{ env.VITE_ENABLE_US_DATA == 'true' && '--include-us' || '' }}
