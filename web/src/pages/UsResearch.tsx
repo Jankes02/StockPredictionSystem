@@ -131,9 +131,16 @@ function Protocol({ forwardDate }: { forwardDate: string | null }) {
     ],
   ]
   return (
-    <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+    // sm: 4 columns, each step spans 2 (2 + 2 + 1); the 5th starts at column 2, so it is centred.
+    // lg: one row of 5. auto-rows-fr keeps every row as tall as the tallest.
+    <ol className="grid auto-rows-fr gap-3 sm:grid-cols-4 lg:grid-cols-5">
       {steps.map(([title, text], i) => (
-        <li key={title} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+        <li
+          key={title}
+          className={`rounded-xl border border-slate-200 p-4 sm:col-span-2 lg:col-span-1 dark:border-slate-800 ${
+            i === 4 ? 'sm:col-start-2 lg:col-start-auto' : ''
+          }`}
+        >
           <div className="text-xs text-slate-500 dark:text-slate-400">Step {i + 1}</div>
           <div className="mt-1 font-medium text-slate-900 dark:text-slate-50">{title}</div>
           <p className="mt-2 text-sm">{text}</p>
