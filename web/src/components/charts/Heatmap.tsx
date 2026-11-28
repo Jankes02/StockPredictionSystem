@@ -46,8 +46,8 @@ export function Heatmap({
                 {labels[i]}
               </th>
               {row.map((v, j) => {
-                // cap the fill at 70 % so the value text keeps its contrast
-                const strength = v == null ? 0 : Math.round(Math.min(Math.abs(v), 1) * 70)
+                // cap the fill at 55 %: the value text keeps >= 5:1 contrast in both themes
+                const strength = v == null ? 0 : Math.round(Math.min(Math.abs(v), 1) * 55)
                 const pole = v != null && v < 0 ? 'var(--div-neg)' : 'var(--div-pos)'
                 return (
                   <td
