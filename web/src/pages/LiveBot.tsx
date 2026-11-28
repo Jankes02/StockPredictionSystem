@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { BarList } from '../components/charts/BarList'
 import { ChartCard, Legend, type SeriesKey } from '../components/charts/ChartCard'
-import { LinePlot } from '../components/charts/LinePlot'
+import { LinePlot } from '../components/charts/LazyLinePlot'
 import { PageHeader } from '../components/PageHeader'
 import { DataTable } from '../components/ui/DataTable'
 import { QueryState } from '../components/ui/QueryState'
@@ -268,7 +268,7 @@ function SignalGrid({ latest }: { latest: NonNullable<Live['latest']> }) {
                 {agents.map((a) => {
                   const s = get(sym, a)
                   const v = s?.signal ?? 0
-                  const strength = Math.round(Math.min(1, (s?.confidence ?? 0) / 0.5) * 60) + (v ? 10 : 0)
+                  const strength = Math.round(Math.min(1, (s?.confidence ?? 0) / 0.5) * 45) + (v ? 10 : 0) // <= 55 %: text contrast >= 5:1
                   const pole = v > 0 ? 'var(--div-pos)' : 'var(--div-neg)'
                   return (
                     <td

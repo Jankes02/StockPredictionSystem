@@ -146,7 +146,7 @@ The bot and the backtester share signal generation, `DecisionAgent` and the orde
 
 ## Web frontend
 
-`web/` holds the public site: React, TypeScript and Vite, hosted on Cloudflare Pages. It presents the published results, the US evaluation and the paper bot. It shows only derived output, never prices. See [web/README.md](web/README.md) for development, checks and deployment.
+`web/` holds the public site, <https://stock-prediction-system.pages.dev>: React, TypeScript and Vite, hosted on Cloudflare Pages. Production is built from `main`. It presents the published results, the US evaluation and the paper bot. It shows only derived output, never prices. See [web/README.md](web/README.md) for development, checks and deployment.
 
 ## License
 
