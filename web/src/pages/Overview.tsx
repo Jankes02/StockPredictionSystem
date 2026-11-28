@@ -10,11 +10,11 @@ import { num, signedPct } from '../lib/format'
 const DOI_URL = 'https://doi.org/10.1109/ACCESS.2026.3735585'
 
 const AGENTS = [
-  { name: 'MACD', role: 'Momentum', text: 'Crossovers of the MACD line and its signal line.' },
-  { name: 'MA trend', role: 'Trend', text: 'Position of the fast moving average against the slow one.' },
-  { name: 'ROC', role: 'Momentum', text: 'Rate of change over a fixed look-back.' },
-  { name: 'RSI', role: 'Mean reversion', text: 'Overbought and oversold levels of the RSI.' },
-  { name: 'Bollinger', role: 'Volatility', text: 'Closes outside the Bollinger bands.' },
+  { name: 'MACD', text: 'Crossovers of the MACD line and its signal line.' },
+  { name: 'MA trend', text: 'Position of the fast moving average against the slow one.' },
+  { name: 'ROC', text: 'Rate of change over a fixed look-back.' },
+  { name: 'RSI', text: 'Overbought and oversold levels of the RSI.' },
+  { name: 'Bollinger', text: 'Closes outside the Bollinger bands.' },
 ]
 
 export default function Overview() {
@@ -97,7 +97,7 @@ function Highlights() {
   const test = us.data?.runs.find((r) => r.protocol === 'test')
   const base = test?.summary.find((s) => s.variant === 'baseline')
   return (
-    <StatGrid>
+    <StatGrid count={features.usData ? 5 : 4}>
       {tile('WIG20', wig.data)}
       {tile('FTSE 100', ftse.data)}
       {features.usData && (
@@ -119,8 +119,7 @@ function Pipeline() {
         <ul className="mt-3 space-y-2 text-sm">
           {AGENTS.map((a) => (
             <li key={a.name}>
-              <span className="font-medium text-slate-900 dark:text-slate-100">{a.name}</span>{' '}
-              <span className="text-slate-500 dark:text-slate-400">({a.role})</span>: {a.text}
+              <span className="font-medium text-slate-900 dark:text-slate-100">{a.name}</span>: {a.text}
             </li>
           ))}
         </ul>
@@ -128,16 +127,16 @@ function Pipeline() {
       <Arrow />
       <li className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
         <div className="text-sm font-medium text-slate-900 dark:text-slate-50">2. Decision agent</div>
-        <p className="mt-3 text-sm">
-          Drops votes below a minimum confidence, weights the rest by family (trend, momentum, mean reversion,
-          volatility) and buys or sells when the weighted score clears the threshold of the chosen mode:
-          passive, balanced or aggressive.
+        <p className="mt-3 text-sm text-justify">
+          Votes below a minimum confidence are dropped, the rest are weighted accordingly to agent weights and
+          buys or sells when the score clears the threshold of the chosen mode: passive, balanced or
+          aggressive.
         </p>
       </li>
       <Arrow />
       <li className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
         <div className="text-sm font-medium text-slate-900 dark:text-slate-50">3. Execution</div>
-        <p className="mt-3 text-sm">
+        <p className="mt-3 text-sm text-justify">
           The article's backtests trade at the close of the signal day, after costs. The US extension decides
           at the close and fills at the next open, exactly like the paper bot's market-on-open orders.
         </p>

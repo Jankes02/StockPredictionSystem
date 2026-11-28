@@ -60,14 +60,6 @@ const AGENTS: AgentInfo[] = [
   },
 ]
 
-const KIND_LABEL: Record<Kind, string> = {
-  trend: 'Trend',
-  momentum: 'Momentum',
-  mean_reversion: 'Mean reversion',
-  volatility: 'Volatility',
-  event: 'Event',
-}
-
 type AgentState = { signal: -1 | 0 | 1; confidence: number }
 type SimState = { mode: Mode; minConfidence: number; agents: Record<string, AgentState> }
 
@@ -130,18 +122,27 @@ export default function HowItWorks() {
     <>
       <PageHeader title="How it works">
         Each agent looks at one stock's price history and votes buy, sell or no signal, with a confidence. The
-        decision agent drops weak votes, weights the rest by family and trades only when the weighted score
+        decision agent drops weak votes, weights the rest by agent and trades only when the weighted score
         clears the threshold of its mode.
       </PageHeader>
 
       <Section title="The five agents">
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {AGENTS.map((a) => (
-            <li key={a.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+        {/* Each tile spans 2 columns of a grid twice as fine as the visible one.
+            sm: 4 columns (2 + 2 + 1), the 5th tile starts at column 2, so it is centred.
+            lg: 6 columns (3 + 2), the 4th tile starts at column 2, so the bottom row (columns 2-3 and
+            4-5) is centred under the gaps between the three top tiles. */}
+        <ul className="grid auto-rows-fr gap-3 sm:grid-cols-4 lg:grid-cols-6">
+          {AGENTS.map((a, i) => (
+            <li
+              key={a.id}
+              className={`rounded-xl border border-slate-200 p-4 sm:col-span-2 dark:border-slate-800 ${
+                i === 3 ? 'lg:col-start-2' : i === 4 ? 'sm:col-start-2 lg:col-start-auto' : ''
+              }`}
+            >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-medium text-slate-900 dark:text-slate-50">{a.name}</span>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
-                  {KIND_LABEL[a.kind]} · weight {num(DEFAULT_KIND_WEIGHTS[a.kind] ?? 1, 1)}
+                  weight {num(DEFAULT_KIND_WEIGHTS[a.kind] ?? 1, 1)}
                 </span>
               </div>
               <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{a.params}</div>
@@ -160,7 +161,7 @@ export default function HowItWorks() {
         description={
           <p>
             Set each agent's vote and confidence for one stock. The score is the sum of signal × confidence ×
-            family weight over the votes that pass the minimum confidence. In passive mode, votes against the
+            agent weight over the votes that pass the minimum confidence. In passive mode, votes against the
             trend agent's direction are ignored. This runs the same logic as the backtests: a port of the
             Python decision agent, tested against it on 250 generated cases.
           </p>
@@ -313,7 +314,6 @@ function AgentControl({
     <li className="flex flex-wrap items-end gap-x-5 gap-y-2 py-3">
       <div className="w-28">
         <div className="font-medium text-slate-900 dark:text-slate-50">{agent.name}</div>
-        <div className="text-xs text-slate-500 dark:text-slate-400">{KIND_LABEL[agent.kind]}</div>
       </div>
       <Segmented
         legend={`${agent.name} vote`}

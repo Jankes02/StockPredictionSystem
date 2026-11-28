@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 
 import { BarList } from '../components/charts/BarList'
 import { ChartCard, Legend, type SeriesKey } from '../components/charts/ChartCard'
-import { LinePlot } from '../components/charts/LinePlot'
+import { LinePlot } from '../components/charts/LazyLinePlot'
 import { PageHeader } from '../components/PageHeader'
 import { DataTable, type Column } from '../components/ui/DataTable'
 import { QueryState } from '../components/ui/QueryState'
@@ -415,7 +415,7 @@ function BotSelection({ data }: { data: UsData }) {
         <strong>{num(s.min_confidence)}</strong>, selected on {longDate(s.train_start)} –{' '}
         {longDate(s.train_end)} and frozen for the forward test.
       </p>
-      <StatGrid>
+      <StatGrid count={forward ? 4 : 3}>
         <StatTile label="Selection Sharpe ratio" value={num(s.train_metrics['sharpe'])} sub="In sample" />
         <StatTile label="Selection CAGR" value={signedPct(s.train_metrics['cagr'])} sub="In sample" />
         <StatTile
