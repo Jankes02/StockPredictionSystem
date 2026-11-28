@@ -26,7 +26,7 @@ describe.skipIf(!existsSync(resolve(DATA, 'meta.json')))('exported data matches 
     expect(Registry.parse(load('registry.json')).entries.length).toBeGreaterThan(0)
   })
 
-  it('live.json parses when present (fetched from the site-data branch)', () => {
+  it('live.json parses when present (local only)', () => {
     if (!existsSync(resolve(DATA, 'live.json'))) return
     expect(Live.parse(load('live.json')).schema_version).toBe(1)
   })

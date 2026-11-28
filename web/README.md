@@ -9,7 +9,7 @@ npm ci
 npm run dev            # http://localhost:5173
 ```
 
-Set `VITE_ENABLE_US_DATA=true` to show the pages built on Alpaca data (US research, Live bot). Production builds from `main` keep them off until Alpaca has given written consent. Builds from other branches turn them on.
+Set `VITE_ENABLE_US_DATA=true` (e.g. in `web/.env.local`) to show the pages built on Alpaca data (US research, Live bot) locally. No CI build turns them on: Alpaca does not allow showing even derived output to third parties without advance written approval, and preview URLs are public. The data they need (`scripts/export_web_data.py --include-us`, `live.json`) exists only on the owner's machine.
 
 ## Check
 
@@ -33,7 +33,7 @@ Pages read JSON from `/data/*.json`. CI generates these files with `scripts/expo
 
 It never shows prices, dollar amounts or the return series of a single instrument. See the "Data" section of the root README.
 
-`live.json` (the Live bot page) comes from the bot's machine. `scripts/publish_site_data.ps1` pushes it to the `site-data` branch. A workflow on that branch then dispatches `web.yml`, which re-checks the file with `export_web_data.py --check` and adds it to preview builds. Until the first snapshot exists, the page shows an empty state.
+`live.json` (the Live bot page) comes from the bot's machine (`export_web_data.py --live`) and is only used locally. Publishing it is disabled (see above).
 
 ## Deploy
 

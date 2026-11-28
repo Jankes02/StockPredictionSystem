@@ -12,8 +12,9 @@ Two layers enforce that:
    and refuses forbidden keys or curves that do not start at 1.0.
 
 Results based on Alpaca data (US research, experiment registry) are written
-only with --include-us. The production site leaves them out until Alpaca has
-given written consent.
+only with --include-us, for local viewing only: Alpaca does not allow showing
+even derived output to third parties without advance written approval, so no
+public build (production or preview) includes them.
 
 Uses only the standard library, so CI needs no scientific Python stack.
 

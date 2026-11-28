@@ -14,8 +14,18 @@ import export_web_data as ewd  # noqa: E402
 sys.path.pop(0)
 
 
+# The Alpaca-based results are git-ignored (Alpaca terms), so the US part of the
+# export can only be checked on a machine that has them.
+HAS_US_RESULTS = (REPO_ROOT / "live" / "selection.json").exists() and any(
+    (REPO_ROOT / "results" / "experiments").glob("us_*/*/")
+)
+needs_us = pytest.mark.skipif(not HAS_US_RESULTS, reason="Alpaca-based results are local only")
+
+
 @pytest.fixture(scope="module")
 def docs_with_us():
+    if not HAS_US_RESULTS:
+        pytest.skip("Alpaca-based results are local only")
     return ewd.build_documents(include_us=True)
 
 
@@ -85,8 +95,13 @@ def test_written_files_are_strict_json(tmp_path, docs_with_us):
         json.loads(p.read_text(encoding="utf-8"))  # NaN/Infinity would fail here
 
 
-def test_headline_matches_published_result(docs_with_us):
-    head = docs_with_us["paper_wig20.json"]["headline"][0]
+def test_headline_matches_published_result():
+    docs = ewd.build_documents(include_us=False)
+    head = docs["paper_wig20.json"]["headline"][0]
     assert head["test_sharpe"] == pytest.approx(1.06332, abs=1e-5)
-    assert docs_with_us["paper_wig20.json"]["curves"]["strategy"][-1]["value"] == pytest.approx(1.231, abs=1e-3)
+    assert docs["paper_wig20.json"]["curves"]["strategy"][-1]["value"] == pytest.approx(1.231, abs=1e-3)
+
+
+@needs_us
+def test_us_forward_test_date(docs_with_us):
     assert docs_with_us["us_research.json"]["forward_test_not_before"] == "2027-05-27"

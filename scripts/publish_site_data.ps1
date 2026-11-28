@@ -21,6 +21,14 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
+
+# Alpaca Support (2026-11-28): under the Basic plan even derived output may not
+# be shown to third parties without advance written approval. The site-data
+# branch is in a public repository, so pushing it would publish the bot's state.
+if (-not $NoPush) {
+    Write-Host "Publishing is disabled: Alpaca does not allow public display of the bot's state. Use -NoPush for a local export."
+    exit 1
+}
 $repo = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $repo ".venv\Scripts\python.exe"
 $exporter = Join-Path $repo "scripts\export_web_data.py"

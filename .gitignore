@@ -68,3 +68,13 @@ results/live_reports/
 
 # Worktree of the site-data branch used by scripts/publish_site_data.ps1
 .site-data/
+
+# Results derived from Alpaca data. Alpaca Support (2026-11-28): under the
+# Basic plan even derived output may not be shown to third parties without
+# advance written approval, so these stay local.
+results/experiments/us_*/
+results/experiments/registry.jsonl
+results/experiments/SUMMARY.md
+results/us_data_audit/
+results/us_diagnostics/
+live/selection.json
